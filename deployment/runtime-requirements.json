@@ -1,0 +1,118 @@
+{
+  "documentStandard" : "FORGESPHERE_MCP_RUNTIME_REQUIREMENTS",
+  "documentVersion" : "1.0",
+  "transport" : "BOTH",
+  "mcpPath" : "/mcp",
+  "deploymentTarget" : "CLOUD_RUN",
+  "authentication" : {
+    "mode" : "NONE"
+  },
+  "credentialSources" : {
+    "inbound" : "NONE",
+    "outbound" : "NONE"
+  },
+  "environment" : [ {
+    "name" : "UPSTREAM_BASE_URL",
+    "required" : false,
+    "kind" : "configuration"
+  }, {
+    "name" : "UPSTREAM_TIMEOUT_MS",
+    "required" : false,
+    "kind" : "configuration",
+    "default" : "10000"
+  }, {
+    "name" : "MCP_ALLOWED_HOSTS",
+    "required" : true,
+    "kind" : "configuration"
+  }, {
+    "name" : "MCP_ALLOWED_ORIGINS",
+    "required" : true,
+    "kind" : "configuration"
+  }, {
+    "name" : "MCP_ACCESS_SERVICE_ACCOUNTS",
+    "required" : false,
+    "kind" : "configuration"
+  }, {
+    "name" : "MCP_DIRECT_ACCESS",
+    "required" : false,
+    "kind" : "configuration"
+  } ],
+  "operations" : {
+    "healthEndpointsEnabled" : true,
+    "metricsEndpointEnabled" : true,
+    "metricsPath" : "/metrics",
+    "traceContextPropagationEnabled" : false
+  },
+  "toolClasses" : [ {
+    "name" : "about_atlas",
+    "custom" : true
+  }, {
+    "name" : "search_knowledge",
+    "custom" : true
+  }, {
+    "name" : "list_topics",
+    "custom" : true
+  }, {
+    "name" : "get_topic",
+    "custom" : true
+  }, {
+    "name" : "platform_overview",
+    "custom" : true
+  }, {
+    "name" : "list_products",
+    "custom" : true
+  }, {
+    "name" : "explain_product",
+    "custom" : true
+  }, {
+    "name" : "problems_solved",
+    "custom" : true
+  }, {
+    "name" : "list_resource_types",
+    "custom" : true
+  }, {
+    "name" : "lifecycle_overview",
+    "custom" : true
+  }, {
+    "name" : "glossary",
+    "custom" : true
+  }, {
+    "name" : "faq",
+    "custom" : true
+  }, {
+    "name" : "recommend",
+    "custom" : true
+  }, {
+    "name" : "compare",
+    "custom" : true
+  }, {
+    "name" : "list_diagrams",
+    "custom" : true
+  }, {
+    "name" : "get_diagram",
+    "custom" : true
+  }, {
+    "name" : "list_doc_pages",
+    "custom" : true
+  }, {
+    "name" : "get_doc_page",
+    "custom" : true
+  }, {
+    "name" : "explain_page",
+    "custom" : true
+  }, {
+    "name" : "get_lifecycle_step",
+    "custom" : true
+  }, {
+    "name" : "get_walkthrough",
+    "custom" : true
+  }, {
+    "name" : "troubleshoot",
+    "custom" : true
+  } ],
+  "secretPolicy" : {
+    "embedValuesInBundle" : false,
+    "logSecretValues" : false,
+    "resolveAtDeployment" : true
+  }
+}

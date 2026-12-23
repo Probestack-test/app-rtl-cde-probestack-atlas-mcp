@@ -1,0 +1,25 @@
+$kind: mcp-request
+name: "prompt-plan-api-onboarding"
+transport: stdio
+command: "node dist/stdio.js"
+message: |-
+  {
+    "jsonrpc" : "2.0",
+    "id" : 1,
+    "method" : "prompts/get",
+    "params" : {
+      "name" : "plan-api-onboarding",
+      "arguments" : {
+        "resourceType" : "example",
+        "startingPoint" : "example"
+      },
+      "_meta" : {
+        "io.modelcontextprotocol/clientInfo" : {
+          "version" : "1.0.0",
+          "name" : "postman"
+        },
+        "io.modelcontextprotocol/clientCapabilities" : { },
+        "io.modelcontextprotocol/protocolVersion" : "2026-07-28"
+      }
+    }
+  }
