@@ -1,0 +1,35 @@
+# Glossary
+
+- **Application**: The unit of ownership in ForgeSphere: a business unit, project, owners, contacts and consumers. Every resource belongs to one application.
+- **Resource**: Something ForgeSphere takes through a lifecycle: a microservice, Apigee proxy or shared flow, Kong gateway service, ForgeSphere gateway API or function, or an MCP server.
+- **Lifecycle**: The ordered steps a resource goes through, from onboarding to a delivery summary, followed by deployment, promotion and monitoring.
+- **Contract**: The interface a resource promises to keep: an OpenAPI specification for APIs and gateway resources, an MCP Server Definition for MCP servers.
+- **OpenAPI**: The standard format for describing REST APIs (formerly Swagger). ForgeSphere accepts it as YAML or JSON.
+- **MCP Server Definition**: ForgeSphere’s description of an MCP server: its tools, resources and prompts and how each one runs. It plays the role OpenAPI plays for an API.
+- **MCP**: The Model Context Protocol: an open protocol through which AI agents use tools, read resources and follow prompts offered by MCP servers.
+- **MCP server**: A server that offers tools, resources and prompts to AI agents over MCP. In ForgeSphere it is also a resource type with its own lifecycle.
+- **Tool**: An action an MCP server offers to agents, such as looking up an order. In MCP Access each tool is classified as Read, Change, Delete or overwrite, or High risk.
+- **MCP Access**: The part of ForgeSphere that stands between agents and MCP servers: it checks every call against the access of the person or workload behind the agent, applies limits and approvals, and records it.
+- **Agent**: An AI application, such as a coding assistant or a scheduled job, that calls MCP servers. In MCP Access an agent acts for a person, or as itself when it is an agent of the organization.
+- **Third-party MCP server**: An MCP server run outside your organization. It must be approved before any agent can reach it through MCP Access.
+- **Development template**: A published, versioned starting point for new resources of one application, holding a specification or server source and development settings.
+- **Mock service**: A service generated from a contract before any code exists, so reviewers and consumers can try the API or tools.
+- **Linting**: Checking a specification against the organisation’s rules. Each finding has a cost, and a run must reach a pass mark.
+- **Contract approval**: The recorded decisions of architects and consumers on a contract. A rejected contract goes back to design.
+- **Delivery profile**: Reusable, versioned delivery configuration (source control, deployment, environments, database, tools, branching) built from verified connectors and applied to applications.
+- **Connector**: A verified connection to a provider: source control, cloud, clusters, gateway, security, artifacts, database, storage or secret manager.
+- **Promotion**: Moving a deployed resource from DEV to a higher environment once it is approved there.
+- **Migration**: Bringing an existing asset, such as a service in a repository, an Apigee proxy or a Kong service, into ForgeSphere’s lifecycle.
+- **Library Spec**: A reusable contract published in the organisation’s Spec Library, kept with its Versions.
+- **Workspace**: The business unit, project and application you are working in. In MCP Access, a workspace is also a team’s repositories offered to agents as one MCP server.
+- **Grant**: Access to an MCP server for a person, MCP role or workload, per environment: every tool, everything, or only some tools, resources and prompts, with optional daily limits and dates.
+- **Agent key**: A key made for one agent on one server: shown once, valid for a chosen period, limited to part of your access if you wish, and revocable on its own.
+- **Agent of the organization**: An agent that acts as itself, with no person signed in, such as a scheduled job. It proves its identity with its own key pair and has an owner and limits.
+- **Virtual server**: One MCP address that offers tools of several servers. It gives nobody access: each person sees only the tools they already have.
+- **Suspension**: A control that stops every call of an organization, server, person or agent on its next call, until it is lifted.
+- **Block**: A control that keeps a person, role or agent from some tools, resources or prompts. A block always wins over a grant.
+- **Quarantine**: Masked copies of requests and answers that MCP Access checks stopped, kept for 30 days for administrators to investigate.
+- **Access review**: A server owner’s request, by a date, to confirm whether each person and agent should keep access; access not confirmed ends on that date.
+- **Deferred steps**: The steps a resource made from a template skips for its first DEV deployment: requirements, design, validation, mock and contract. They must be completed before promotion beyond DEV.
+- **Shared credential**: One credential an MCP server uses for everyone when calling its API. A tool the credential does not allow is refused whatever was granted.
+- **Code workspace**: The editor in which a resource’s source files are inspected and changed in their repository.
