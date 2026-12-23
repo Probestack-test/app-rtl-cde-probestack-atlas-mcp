@@ -20,4 +20,4 @@ The products share one sign-in and one account. People and their access, product
 
 Most teams start with ForgeSphere, which takes an API or MCP server from its first requirement to live traffic and uses the other products where they fit: ForgeCatalog for specifications, ForgeFuzz for advanced testing.
 
-**Related topics:** The ProbeStack products (`probestack-products`), What ForgeSphere is (`forgesphere-overview`), Why ForgeSphere exists (`forgesphere-why`)
+**Related topics:** The ProbeStack products (`probestack-products`), What ForgeSphere is (`forgesphere-overview`), Why ForgeSphere exists (`forgesphere-why`), Who uses ProbeStack and what each of them gets (`who-uses-probestack`)

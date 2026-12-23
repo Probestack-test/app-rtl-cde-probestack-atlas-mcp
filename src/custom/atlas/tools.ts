@@ -1,8 +1,9 @@
-import type { Knowledge } from '../lib/knowledge.js'
+import type { Asked, Knowledge } from '../lib/knowledge.js'
 import { docsAddress } from '../lib/paths.js'
+import { INTENT_LABEL, roleOf, type QueryPlan } from '../lib/query.js'
 import { pageMarkdown, table, topicMarkdown } from '../lib/render.js'
-import type { EntryKind } from '../lib/search.js'
-import { clip } from '../lib/text.js'
+import type { EntryKind, SearchHit } from '../lib/search.js'
+import { clip, slug } from '../lib/text.js'
 import { allows, type Diagram, type DocPage, type Level, type Topic } from '../lib/types.js'
 import type { Content, ToolAnswer } from './content.js'
 
@@ -21,6 +22,17 @@ export interface ToolRunner {
   /** The edition a deployment must be to offer the tool. */
   level: Level
   run(args: Record<string, unknown>): ToolAnswer
+}
+
+/** A tool call to make next, as a client sends it. */
+export interface NextCall {
+  tool: string
+  arguments: Record<string, string>
+}
+
+/** How a question was corrected, said before the answer: "Showing results for …". */
+export function correctionNote(plan: QueryPlan | undefined, what = 'results'): string {
+  return plan?.corrected ? `Showing ${what} for "${plan.corrected}" (you wrote "${plan.query}").\n\n` : ''
 }
 
 export function diagramContent(d: Diagram): Content[] {
@@ -43,6 +55,103 @@ export function createTools(kb: Knowledge): ToolRunner[] {
     return fail(
       `ForgeSphere has no documentation page for "${path}".${hits.length ? ` Closest pages: ${hits.map((h) => `${h.title} (\`${h.path}\`)`).join('; ')}.` : ''} Use list_doc_pages to browse.`,
     )
+  }
+
+  /** True when this deployment offers the tool (a public one does not offer the signed-in tools). */
+  const offered = (name: string) => {
+    const t = tools.find((x) => x.name === name)
+    return !!t && allows(level, t.level)
+  }
+  /** The call that opens a result in full. */
+  const openCall = (h: SearchHit): NextCall => {
+    switch (h.kind) {
+      case 'topic':
+        return { tool: 'get_topic', arguments: { id: h.id } }
+      case 'doc':
+        return { tool: 'get_doc_page', arguments: { path: h.id.split('#')[0]! } }
+      case 'glossary':
+        return { tool: 'glossary', arguments: { term: h.id } }
+      case 'faq':
+        return { tool: 'faq', arguments: { question: h.title } }
+      case 'product':
+        return { tool: 'explain_product', arguments: { name: h.id } }
+      case 'walkthrough':
+        return { tool: 'get_walkthrough', arguments: { goal: h.id } }
+      case 'recommendation':
+        return { tool: 'recommend', arguments: { need: h.title } }
+    }
+  }
+  /** A product the question names by its own name, such as ForgeFuzz. */
+  const productNamed = (plan: QueryPlan) => plan.words.map((w) => kb.pack.products.find((p) => p.id === slug(w) || slug(p.name) === slug(w))).find(Boolean)
+  /** A resource type the question names: "mcp server", "kong", "apigee proxy". */
+  const typeNamed = (plan: QueryPlan) => {
+    const ws = plan.words
+    const said = [...ws.slice(0, -1).map((w, i) => `${w}-${ws[i + 1]}`), ...ws]
+    for (const c of said) {
+      const r = kb.pack.resourceTypes.find((x) => x.id === c || x.aliases.includes(c) || slug(x.name) === c)
+      if (r) return r
+    }
+    return undefined
+  }
+  /** One to three calls that go deeper into the question, for its intent; only tools this deployment offers. */
+  const nextCalls = ({ plan, hits, comparison }: Asked): NextCall[] => {
+    const out: NextCall[] = []
+    const add = (call: NextCall | undefined) => {
+      if (!call || !offered(call.tool) || out.some((c) => c.tool === call.tool && JSON.stringify(c.arguments) === JSON.stringify(call.arguments))) return
+      out.push(call)
+    }
+    const top = hits[0]
+    const question = clip(plan.corrected ?? plan.query, 300)
+    const role = roleOf(plan)
+    const about = ` ${plan.words.join(' ')} `
+    switch (plan.intent) {
+      case 'who':
+        if (/ mcp access /.test(about)) add(kb.topic('mcp-access-roles') ? { tool: 'get_topic', arguments: { id: 'mcp-access-roles' } } : undefined)
+        add({ tool: 'problems_solved', arguments: role ? { role } : {} })
+        if (kb.topic('who-uses-probestack') && top?.id !== 'who-uses-probestack') add({ tool: 'get_topic', arguments: { id: 'who-uses-probestack' } })
+        break
+      case 'why': {
+        const p = productNamed(plan)
+        if (p && p.id !== 'forgesphere') add({ tool: 'explain_product', arguments: { name: p.name === 'ForgeShift' ? `${p.name} ${p.subtitle}` : p.name } })
+        else if (/ (forgesphere|probestack) /.test(about) || role) add({ tool: 'problems_solved', arguments: role ? { role } : {} })
+        break
+      }
+      case 'what': {
+        if (top) add(openCall(top))
+        const subject = / probestack /.test(about) ? 'probestack' : / forgesphere /.test(about) ? 'forgesphere' : undefined
+        if (subject) add({ tool: 'platform_overview', arguments: { subject } })
+        break
+      }
+      case 'how': {
+        if (plan.subject) add({ tool: 'get_walkthrough', arguments: { goal: clip(plan.subject, 300) } })
+        const r = typeNamed(plan)
+        if (r) add({ tool: 'lifecycle_overview', arguments: { resourceType: r.id } })
+        break
+      }
+      case 'compare':
+        if (comparison) add({ tool: 'compare', arguments: { a: comparison.a, b: comparison.b } })
+        break
+      case 'troubleshoot':
+        add({ tool: 'troubleshoot', arguments: { problem: question } })
+        if (top?.kind === 'doc') add({ tool: 'explain_page', arguments: { path: top.id.split('#')[0]! } })
+        break
+      case 'where':
+        if (top?.kind === 'doc') add({ tool: 'explain_page', arguments: { path: top.id.split('#')[0]! } })
+        break
+      case 'recommend':
+        add({ tool: 'recommend', arguments: { need: question } })
+        if (comparison) add({ tool: 'compare', arguments: { a: comparison.a, b: comparison.b } })
+        break
+    }
+    for (const h of hits.slice(0, 2)) add(openCall(h))
+    return out.slice(0, 3)
+  }
+  const callText = (c: NextCall) => `${c.tool} ${JSON.stringify(c.arguments)}`
+  /** Topics to start from when nothing matched: those that answer the question's kind, or the overviews. */
+  const startingTopics = (plan: QueryPlan): Topic[] => {
+    const byIntent = plan.intent ? kb.index.rank({ ...plan, terms: [] }, { limit: 3, kinds: ['topic'] }).map((r) => kb.topic(r.hit.id)!) : []
+    const overviews = ['probestack-overview', 'forgesphere-overview', 'getting-started', 'mcp-access-overview'].map((id) => kb.topic(id)).filter((t): t is Topic => !!t)
+    return [...new Set([...byIntent, ...overviews])].slice(0, 3)
   }
 
   const tools: ToolRunner[] = [
@@ -71,8 +180,29 @@ export function createTools(kb: Knowledge): ToolRunner[] {
       name: 'search_knowledge',
       level: 'public',
       run: (a) => {
-        const hits = kb.search(String(a.query), (a.limit as number) ?? 8, a.kind ? [a.kind as EntryKind] : undefined)
-        if (!hits.length) return ok([text(`Nothing matched "${a.query}". Try other words, or list_topics to browse.${footer}`)], { results: [] })
+        const asked = kb.ask(String(a.query), (a.limit as number) ?? 8, a.kind ? [a.kind as EntryKind] : undefined)
+        const { plan, hits, answer } = asked
+        // How the question was read: its intent, its subject and any word read as another.
+        const understood = {
+          query: plan.query,
+          intent: plan.intent ?? 'general',
+          ...(plan.subject ? { subject: plan.subject } : {}),
+          ...(plan.corrected ? { correctedQuery: plan.corrected, corrections: plan.corrections } : {}),
+        }
+        const read = plan.intent ? `Understood as a "${plan.intent}" question (${INTENT_LABEL[plan.intent]})${plan.subject ? `, about: ${plan.subject}` : ''}.\n\n` : ''
+        if (!hits.length) {
+          const start = startingTopics(plan)
+          const next = start.map((t) => ({ tool: 'get_topic', arguments: { id: t.id } }))
+          return ok(
+            [
+              text(
+                `${correctionNote(plan)}Nothing matched "${a.query}".${start.length ? ` Topics to start from: ${start.map((t) => `${t.title} (\`${t.id}\`)`).join(', ')}.` : ''} Try other words, or list_topics to browse.${footer}`,
+              ),
+            ],
+            { results: [], ...understood, ...(next.length ? { next } : {}) },
+          )
+        }
+        const next = nextCalls(asked)
         const how: Record<EntryKind, string> = {
           topic: 'get_topic',
           doc: 'get_doc_page',
@@ -85,7 +215,14 @@ export function createTools(kb: Knowledge): ToolRunner[] {
         const lines = hits.map(
           (h, i) => `${i + 1}. **${h.title}** [${h.kind}] ${h.path ? `\`${h.path}\` ` : ''}\n   ${clip(h.snippet, 220)}\n   Open with ${how[h.kind]}: \`${h.kind === 'doc' ? h.id.split('#')[0] : h.id}\``,
         )
-        return ok([text(`Results for "${a.query}":\n\n${lines.join('\n')}${footer}`)], { results: hits })
+        const best = answer ? `**Best answer** (${answer.kind} \`${answer.id}\`): **${answer.title}**\n${answer.text}\n\n` : ''
+        const then = next.length ? `Next: ${next.map(callText).join(' · ')}\n\n` : ''
+        return ok([text(`${correctionNote(plan)}${read}${best}${then}Results for "${plan.corrected ?? a.query}":\n\n${lines.join('\n')}${footer}`)], {
+          results: hits,
+          ...understood,
+          ...(answer ? { answer } : {}),
+          ...(next.length ? { next } : {}),
+        })
       },
     },
     {
@@ -207,8 +344,11 @@ export function createTools(kb: Knowledge): ToolRunner[] {
         const entries = kb.glossary(a.term as string | undefined)
         if (!entries.length) return fail(`"${a.term}" is not in the glossary of this edition. Try search_knowledge.${footer}`)
         if (!a.term) return ok([text(`# Glossary\n\n${entries.map((g) => `- **${g.term}**: ${g.definition}`).join('\n')}${footer}`)])
+        const plan = kb.understand(String(a.term))
+        const asWritten = entries.some((g) => [g.term, ...(g.aliases ?? [])].some((x) => slug(String(a.term)).includes(slug(x))))
         return ok([
           text(
+            (asWritten ? '' : correctionNote(plan)) +
             entries
               .map((g) => {
                 const rel = kb.related(g.related)
@@ -226,7 +366,7 @@ export function createTools(kb: Knowledge): ToolRunner[] {
         const list = kb.faq(a.question as string | undefined)
         if (!list.length) return ok([text(`No answer matched. Try search_knowledge.${footer}`)])
         if (!a.question) return ok([text(`# Questions\n\n${list.map((f) => `- ${f.question} (\`${f.id}\`)`).join('\n')}${footer}`)])
-        return ok([text(list.map((f) => `### ${f.question}\n${f.answer}`).join('\n\n') + footer)])
+        return ok([text(correctionNote(kb.understand(String(a.question)), 'answers') + list.map((f) => `### ${f.question}\n${f.answer}`).join('\n\n') + footer)])
       },
     },
     {
@@ -235,6 +375,7 @@ export function createTools(kb: Knowledge): ToolRunner[] {
       run: (a) => {
         const recs = kb.recommend(String(a.need))
         if (!recs.length) return ok([text(`No recommendation matched "${a.need}". Try search_knowledge, or describe the goal differently.${footer}`)])
+        const note = correctionNote(kb.understand(String(a.need)), 'recommendations')
         const body = recs
           .map((r, i) => {
             const topics = kb.related(r.topics)
@@ -250,7 +391,7 @@ export function createTools(kb: Knowledge): ToolRunner[] {
               .join('\n\n')
           })
           .join('\n\n')
-        return ok([text(body + footer)], { recommendations: recs.map((r) => ({ id: r.id, use: r.use })) })
+        return ok([text(note + body + footer)], { recommendations: recs.map((r) => ({ id: r.id, use: r.use })) })
       },
     },
     {
@@ -396,8 +537,9 @@ export function createTools(kb: Knowledge): ToolRunner[] {
           const checks = page.sections.filter((s) => s.id === 'checks' || /troubleshoot/i.test(s.title))
           if (checks.length) out.push(`## On ${page.title}\n${checks.flatMap((s) => [...(s.bullets ?? []), ...(s.table?.rows.map((r) => `${r[0]}: ${r.slice(1).join(' ')}`) ?? [])]).map((b) => `- ${b}`).join('\n')}`)
         }
+        const plan = kb.understand(String(a.problem))
         const hits = kb
-          .search(`${a.problem} troubleshooting checks`, 12, ['doc', 'faq'])
+          .search(`${plan.corrected ?? a.problem} troubleshooting checks`, 12, ['doc', 'faq'])
           .filter((h) => h.kind === 'faq' || /#(checks|troubleshooting)/.test(h.id) || /troubleshoot|checks/i.test(h.title))
           .filter((h) => !page || !h.id.startsWith(`${page.path}#`))
           .slice(0, 5)
@@ -413,7 +555,7 @@ export function createTools(kb: Knowledge): ToolRunner[] {
           if (p && s) out.push(`## ${p.title} (\`${p.path}\`)\n${[...(s.bullets ?? []), ...(s.table?.rows.map((r) => `${r[0]}: ${r.slice(1).join(' ')}`) ?? [])].map((b) => `- ${b}`).join('\n')}`)
         }
         if (!out.length) return ok([text(`No troubleshooting advice matched "${a.problem}". Try search_knowledge with other words, or explain_page for the page you are on.`)])
-        return ok([text(`# Troubleshooting: ${a.problem}\n\n${out.join('\n\n')}`)])
+        return ok([text(`${correctionNote(plan, 'checks')}# Troubleshooting: ${a.problem}\n\n${out.join('\n\n')}`)])
       },
     },
   ]

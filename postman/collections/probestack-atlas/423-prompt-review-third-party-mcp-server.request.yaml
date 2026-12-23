@@ -1,0 +1,24 @@
+$kind: mcp-request
+name: "prompt-review-third-party-mcp-server"
+transport: stdio
+command: "node dist/stdio.js"
+message: |-
+  {
+    "jsonrpc" : "2.0",
+    "id" : 1,
+    "method" : "prompts/get",
+    "params" : {
+      "name" : "review-third-party-mcp-server",
+      "arguments" : {
+        "server" : "example"
+      },
+      "_meta" : {
+        "io.modelcontextprotocol/clientInfo" : {
+          "version" : "1.0.0",
+          "name" : "postman"
+        },
+        "io.modelcontextprotocol/clientCapabilities" : { },
+        "io.modelcontextprotocol/protocolVersion" : "2026-07-28"
+      }
+    }
+  }

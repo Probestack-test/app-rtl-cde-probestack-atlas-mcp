@@ -19,7 +19,7 @@ describe('generated MCP capabilities over stdio', () => {
     expect((await client.listTools()).tools.length, 'tools/list must return the generated catalog').toBe(22);
   });
   if (true) it('lists the generated resources', async () => {
-    expect((await client.listResources()).resources.length).toBe(391);
+    expect((await client.listResources()).resources.length).toBe(393);
   });
   if (true) it('lists the generated prompts', async () => {
     expect((await client.listPrompts()).prompts.length).toBe(7);
