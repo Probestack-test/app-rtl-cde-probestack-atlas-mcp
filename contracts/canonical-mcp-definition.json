@@ -27,13 +27,13 @@
     "title" : "About ProbeStack Atlas"
   }, {
     "name" : "search_knowledge",
-    "description" : "Ranked search over topics, products, glossary, FAQ, walkthroughs and (signed-in) every ForgeSphere documentation page and section. Use it first when you do not know which topic or page answers a question.",
+    "description" : "Answers a question in plain words with a ranked search over topics, products, glossary, FAQ, walkthroughs and (signed-in) every ForgeSphere documentation page and section. It reads what the question asks (who, why, what, how, compare, troubleshoot, where or which to choose), corrects mistyped words, puts the best answer first when one clearly answers it and suggests the calls to make next. Use it first when you do not know which topic or page answers a question.",
     "inputSchema" : {
       "type" : "object",
       "properties" : {
         "query" : {
           "type" : "string",
-          "description" : "What to look for, in plain words, e.g. \"how do agent keys expire\" or \"contract approval\".",
+          "description" : "The question or the words to look for, e.g. \"who uses ForgeSphere\", \"how do agent keys expire\" or \"contract approval\".",
           "maxLength" : 300
         },
         "kind" : {
@@ -52,7 +52,112 @@
       "required" : [ "query" ],
       "additionalProperties" : false
     },
-    "outputSchema" : { },
+    "outputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "results" : {
+          "type" : "array",
+          "description" : "The ranked results, best first.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "kind" : {
+                "type" : "string",
+                "enum" : [ "topic", "doc", "glossary", "faq", "product", "walkthrough", "recommendation" ]
+              },
+              "id" : {
+                "type" : "string",
+                "description" : "The id to open the result with."
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "snippet" : {
+                "type" : "string"
+              },
+              "path" : {
+                "type" : "string",
+                "description" : "The ForgeSphere documentation address, when there is one."
+              },
+              "score" : {
+                "type" : "number"
+              }
+            },
+            "required" : [ "kind", "id", "title", "snippet", "score" ]
+          }
+        },
+        "query" : {
+          "type" : "string",
+          "description" : "The question as asked."
+        },
+        "intent" : {
+          "type" : "string",
+          "description" : "What the question asks for; general when it shows no particular kind of question.",
+          "enum" : [ "who", "why", "what", "how", "compare", "troubleshoot", "where", "recommend", "general" ]
+        },
+        "subject" : {
+          "type" : "string",
+          "description" : "What the question is about, in its own words."
+        },
+        "correctedQuery" : {
+          "type" : "string",
+          "description" : "The question with mistyped words corrected, when a word was corrected."
+        },
+        "corrections" : {
+          "type" : "array",
+          "description" : "Each word read as another.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "from" : {
+                "type" : "string"
+              },
+              "to" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "from", "to" ]
+          }
+        },
+        "answer" : {
+          "type" : "object",
+          "description" : "The best answer, when the first result clearly answers the question.",
+          "properties" : {
+            "kind" : {
+              "type" : "string",
+              "enum" : [ "topic", "doc", "glossary", "faq", "product", "walkthrough", "recommendation", "comparison" ]
+            },
+            "id" : {
+              "type" : "string"
+            },
+            "title" : {
+              "type" : "string"
+            },
+            "text" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "kind", "id", "title", "text" ]
+        },
+        "next" : {
+          "type" : "array",
+          "description" : "Calls that go deeper into the question, best first.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "tool" : {
+                "type" : "string"
+              },
+              "arguments" : {
+                "type" : "object"
+              }
+            },
+            "required" : [ "tool", "arguments" ]
+          }
+        }
+      },
+      "required" : [ "results", "query", "intent" ]
+    },
     "bindingType" : "CUSTOM",
     "annotations" : {
       "readOnlyHint" : true,
@@ -675,7 +780,7 @@
     "description" : "A topic of this edition as Markdown; complete the id to see which topics it holds.",
     "mimeType" : "text/markdown",
     "completions" : {
-      "id" : [ "atlas-about", "probestack-overview", "probestack-products", "forgesphere-overview", "forgesphere-why", "forgesphere-problems", "forgesphere-modules", "getting-started", "workspace-and-access", "dashboard", "api-lifecycle", "resource-journey", "resource-types", "application-onboarding", "step-onboarding", "step-requirements", "step-design", "step-validation", "step-mock", "step-contract", "step-development", "step-testing", "step-analysis", "step-review", "step-completion", "managing-resources", "microservices", "gateways-and-proxies", "compare-apigee-kong", "mcp-overview", "mcp-servers", "mcp-builder", "gateway-configuration", "spec-sources", "designers", "spec-library", "quality-overview", "linting-and-validation", "contract-testing-and-approval", "testing-workspace", "mcp-access-overview", "mcp-access-grants", "mcp-access-agent-keys", "mcp-access-sign-in", "mcp-access-controls", "mcp-access-approvals", "mcp-access-third-party", "mcp-gallery", "mcp-access-audit", "mcp-access-dashboard", "mcp-access-security", "mcp-virtual-servers", "delivery-overview", "cicd-and-connectors", "deployment-and-promotion", "governance-monitoring-tracing", "development-templates-overview", "development-templates", "application-workflows", "migration-overview", "migration", "approvals-hub", "audit-and-activity", "data-access" ]
+      "id" : [ "atlas-about", "probestack-overview", "probestack-products", "who-uses-probestack", "forgesphere-overview", "forgesphere-why", "forgesphere-problems", "forgesphere-modules", "getting-started", "workspace-and-access", "dashboard", "api-lifecycle", "resource-journey", "resource-types", "application-onboarding", "step-onboarding", "step-requirements", "step-design", "step-validation", "step-mock", "step-contract", "step-development", "step-testing", "step-analysis", "step-review", "step-completion", "managing-resources", "microservices", "gateways-and-proxies", "compare-apigee-kong", "mcp-overview", "mcp-servers", "mcp-builder", "gateway-configuration", "spec-sources", "designers", "spec-library", "quality-overview", "linting-and-validation", "contract-testing-and-approval", "testing-workspace", "mcp-access-overview", "mcp-access-grants", "mcp-access-agent-keys", "mcp-access-sign-in", "mcp-access-controls", "mcp-access-approvals", "mcp-access-third-party", "mcp-gallery", "mcp-access-audit", "mcp-access-dashboard", "mcp-access-security", "mcp-virtual-servers", "mcp-access-roles", "delivery-overview", "cicd-and-connectors", "deployment-and-promotion", "governance-monitoring-tracing", "development-templates-overview", "development-templates", "application-workflows", "migration-overview", "migration", "approvals-hub", "audit-and-activity", "data-access" ]
     },
     "custom" : {
       "handler" : "resource_topic"
@@ -740,6 +845,14 @@
     "description" : "Every ProbeStack product in one line, grouped by platform, and how they relate to ForgeSphere.",
     "mimeType" : "text/markdown",
     "dataFile" : "resources/topic-probestack-products.md",
+    "dataText" : true
+  }, {
+    "name" : "topic-who-uses-probestack",
+    "uri" : "atlas://topics/who-uses-probestack",
+    "title" : "Who uses ProbeStack and what each of them gets",
+    "description" : "ProbeStack’s products are made for enterprises that run many APIs and, increasingly, MCP servers and the AI agents that call them. Developers, architects and consumers, platform teams, security and governance, product owners and managers each use ForgeSphere for their own part of the work; the other products serve the teams that design, test, secure, inventory, deploy and migrate these interfaces.",
+    "mimeType" : "text/markdown",
+    "dataFile" : "resources/topic-who-uses-probestack.md",
     "dataText" : true
   }, {
     "name" : "topic-forgesphere-overview",
@@ -1132,6 +1245,14 @@
     "description" : "A virtual server is one address offering tools of several MCP servers; it grants nothing by itself. A workspace offers a team’s repositories as one MCP server, made on demand, behind the same access checks and audit.",
     "mimeType" : "text/markdown",
     "dataFile" : "resources/topic-mcp-virtual-servers.md",
+    "dataText" : true
+  }, {
+    "name" : "topic-mcp-access-roles",
+    "uri" : "atlas://topics/mcp-access-roles",
+    "title" : "Who does what in MCP Access",
+    "description" : "MCP Access is used by the people who connect agents, the owners of MCP servers, application owners, organization administrators and the owners of agents that run with no person. Each has a part of their own: using servers through agents, giving and reviewing access, deciding on third-party servers, and setting up what the whole organization shares.",
+    "mimeType" : "text/markdown",
+    "dataFile" : "resources/topic-mcp-access-roles.md",
     "dataText" : true
   }, {
     "name" : "topic-delivery-overview",

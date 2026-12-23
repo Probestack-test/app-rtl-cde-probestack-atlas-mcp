@@ -35,4 +35,4 @@ Every ProbeStack product in one line, grouped by platform, and how they relate t
 - ForgeSphere’s test workspace opens ForgeFuzz for advanced testing.
 - ForgeSphere’s own migration flows bring existing microservices, Apigee proxies and Kong services into its lifecycle.
 
-**Related topics:** ProbeStack at a glance (`probestack-overview`), What ForgeSphere is (`forgesphere-overview`)
+**Related topics:** ProbeStack at a glance (`probestack-overview`), What ForgeSphere is (`forgesphere-overview`), Who uses ProbeStack and what each of them gets (`who-uses-probestack`)

@@ -99,6 +99,8 @@
     }, {
       "name" : "topic-probestack-products"
     }, {
+      "name" : "topic-who-uses-probestack"
+    }, {
       "name" : "topic-forgesphere-overview"
     }, {
       "name" : "topic-forgesphere-why"
@@ -196,6 +198,8 @@
       "name" : "topic-mcp-access-security"
     }, {
       "name" : "topic-mcp-virtual-servers"
+    }, {
+      "name" : "topic-mcp-access-roles"
     }, {
       "name" : "topic-delivery-overview"
     }, {

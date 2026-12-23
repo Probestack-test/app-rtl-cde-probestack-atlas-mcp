@@ -3,7 +3,7 @@
   "server" : {
     "name" : "probestack-atlas",
     "title" : "ProbeStack Atlas",
-    "version" : "0.1.0",
+    "version" : "0.2.0",
     "description" : "Answers questions about ProbeStack and ForgeSphere: what they are, why they exist and how to use them."
   },
   "mcp" : {
@@ -38,13 +38,13 @@
   }, {
     "name" : "search_knowledge",
     "title" : "Search ProbeStack and ForgeSphere knowledge",
-    "description" : "Ranked search over topics, products, glossary, FAQ, walkthroughs and (signed-in) every ForgeSphere documentation page and section. Use it first when you do not know which topic or page answers a question.",
+    "description" : "Answers a question in plain words with a ranked search over topics, products, glossary, FAQ, walkthroughs and (signed-in) every ForgeSphere documentation page and section. It reads what the question asks (who, why, what, how, compare, troubleshoot, where or which to choose), corrects mistyped words, puts the best answer first when one clearly answers it and suggests the calls to make next. Use it first when you do not know which topic or page answers a question.",
     "inputSchema" : {
       "type" : "object",
       "properties" : {
         "query" : {
           "type" : "string",
-          "description" : "What to look for, in plain words, e.g. \"how do agent keys expire\" or \"contract approval\".",
+          "description" : "The question or the words to look for, e.g. \"who uses ForgeSphere\", \"how do agent keys expire\" or \"contract approval\".",
           "maxLength" : 300
         },
         "kind" : {
@@ -62,6 +62,112 @@
       },
       "required" : [ "query" ],
       "additionalProperties" : false
+    },
+    "outputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "results" : {
+          "type" : "array",
+          "description" : "The ranked results, best first.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "kind" : {
+                "type" : "string",
+                "enum" : [ "topic", "doc", "glossary", "faq", "product", "walkthrough", "recommendation" ]
+              },
+              "id" : {
+                "type" : "string",
+                "description" : "The id to open the result with."
+              },
+              "title" : {
+                "type" : "string"
+              },
+              "snippet" : {
+                "type" : "string"
+              },
+              "path" : {
+                "type" : "string",
+                "description" : "The ForgeSphere documentation address, when there is one."
+              },
+              "score" : {
+                "type" : "number"
+              }
+            },
+            "required" : [ "kind", "id", "title", "snippet", "score" ]
+          }
+        },
+        "query" : {
+          "type" : "string",
+          "description" : "The question as asked."
+        },
+        "intent" : {
+          "type" : "string",
+          "description" : "What the question asks for; general when it shows no particular kind of question.",
+          "enum" : [ "who", "why", "what", "how", "compare", "troubleshoot", "where", "recommend", "general" ]
+        },
+        "subject" : {
+          "type" : "string",
+          "description" : "What the question is about, in its own words."
+        },
+        "correctedQuery" : {
+          "type" : "string",
+          "description" : "The question with mistyped words corrected, when a word was corrected."
+        },
+        "corrections" : {
+          "type" : "array",
+          "description" : "Each word read as another.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "from" : {
+                "type" : "string"
+              },
+              "to" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "from", "to" ]
+          }
+        },
+        "answer" : {
+          "type" : "object",
+          "description" : "The best answer, when the first result clearly answers the question.",
+          "properties" : {
+            "kind" : {
+              "type" : "string",
+              "enum" : [ "topic", "doc", "glossary", "faq", "product", "walkthrough", "recommendation", "comparison" ]
+            },
+            "id" : {
+              "type" : "string"
+            },
+            "title" : {
+              "type" : "string"
+            },
+            "text" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "kind", "id", "title", "text" ]
+        },
+        "next" : {
+          "type" : "array",
+          "description" : "Calls that go deeper into the question, best first.",
+          "items" : {
+            "type" : "object",
+            "properties" : {
+              "tool" : {
+                "type" : "string"
+              },
+              "arguments" : {
+                "type" : "object"
+              }
+            },
+            "required" : [ "tool", "arguments" ]
+          }
+        }
+      },
+      "required" : [ "results", "query", "intent" ]
     },
     "annotations" : {
       "readOnlyHint" : true,
@@ -554,6 +660,12 @@
     "description" : "Every ProbeStack product in one line, grouped by platform, and how they relate to ForgeSphere.",
     "mimeType" : "text/markdown"
   }, {
+    "uri" : "atlas://topics/who-uses-probestack",
+    "name" : "topic-who-uses-probestack",
+    "title" : "Who uses ProbeStack and what each of them gets",
+    "description" : "ProbeStack’s products are made for enterprises that run many APIs and, increasingly, MCP servers and the AI agents that call them. Developers, architects and consumers, platform teams, security and governance, product owners and managers each use ForgeSphere for their own part of the work; the other products serve the teams that design, test, secure, inventory, deploy and migrate these interfaces.",
+    "mimeType" : "text/markdown"
+  }, {
     "uri" : "atlas://topics/forgesphere-overview",
     "name" : "topic-forgesphere-overview",
     "title" : "What ForgeSphere is",
@@ -846,6 +958,12 @@
     "name" : "topic-mcp-virtual-servers",
     "title" : "Virtual servers and workspaces",
     "description" : "A virtual server is one address offering tools of several MCP servers; it grants nothing by itself. A workspace offers a team’s repositories as one MCP server, made on demand, behind the same access checks and audit.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-roles",
+    "name" : "topic-mcp-access-roles",
+    "title" : "Who does what in MCP Access",
+    "description" : "MCP Access is used by the people who connect agents, the owners of MCP servers, application owners, organization administrators and the owners of agents that run with no person. Each has a part of their own: using servers through agents, giving and reviewing access, deciding on third-party servers, and setting up what the whole organization shares.",
     "mimeType" : "text/markdown"
   }, {
     "uri" : "atlas://topics/delivery-overview",
