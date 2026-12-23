@@ -72,9 +72,53 @@ const SYNONYMS: Record<string, string> = {
   test: 'testing',
   tests: 'testing',
   tested: 'testing',
+  // The people who use something
+  audience: 'role',
+  persona: 'role',
+  personas: 'role',
+  roles: 'role',
+  // Why something is worth it
+  advantage: 'benefit',
+  advantages: 'benefit',
+  benefits: 'benefit',
+  // Setting something up
+  configuring: 'configure',
+  configured: 'configure',
+  configures: 'configure',
+  configuration: 'configure',
+  configurations: 'configure',
+  config: 'configure',
+  installing: 'install',
+  installed: 'install',
+  installation: 'install',
+  'set-up': 'setup',
+  // Something going wrong
+  errors: 'error',
+  failure: 'error',
+  failures: 'error',
+  fail: 'error',
+  fails: 'error',
+  failed: 'error',
+  failing: 'error',
+  broken: 'error',
+  // What it costs
+  price: 'cost',
+  prices: 'cost',
+  pricing: 'cost',
+  costs: 'cost',
+  // Comparing
+  differences: 'difference',
+  differ: 'difference',
+  // Guides
+  tutorial: 'guide',
+  tutorials: 'guide',
+  howto: 'guide',
 }
 
-/** A light stemmer: enough to match "approvals" to "approval" and "deploying" to "deploy". */
+/**
+ * A light stemmer: enough to match "approvals" to "approval", "deploying" to "deploy", and "service", "services",
+ * "create", "created" and "creating" to one another (a final e goes, as it does before -ed, -es and -ing).
+ */
 export function stem(word: string): string {
   if (word.length <= 4) return word
   for (const [suffix, keep] of [
@@ -83,22 +127,45 @@ export function stem(word: string): string {
     ['ed', ''],
     ['es', ''],
     ['s', ''],
+    ['e', ''],
   ] as const) {
     if (word.endsWith(suffix) && word.length - suffix.length >= 4) return word.slice(0, -suffix.length) + keep
   }
   return word
 }
 
-/** Lower-cased words of a text, without stop words, mapped through synonyms and stemmed. */
-export function tokens(text: string): string[] {
-  const words = text
+/** The lower-cased words of a text as people wrote them, in order: no stop words removed, nothing mapped. */
+export function words(text: string): string[] {
+  return text
     .toLowerCase()
     .replace(/[’']/g, '')
     .split(/[^a-z0-9/+-]+/)
     .flatMap((w) => (w.includes('/') && w !== 'ci/cd' ? w.split('/') : [w]))
     .map((w) => w.replace(/^[-+]+|[-+]+$/g, ''))
-    .filter((w) => w.length > 1 && !STOP.has(w))
-  return words.map((w) => stem(SYNONYMS[w] ?? w))
+    .filter((w) => w.length > 0)
+}
+
+/** True for a word search leaves out because it carries no subject: "the", "how", "should". */
+export function isStopWord(word: string): boolean {
+  return STOP.has(word)
+}
+
+/** True for a word the synonym list maps to the form found in the content. */
+export function hasSynonym(word: string): boolean {
+  return Object.prototype.hasOwnProperty.call(SYNONYMS, word)
+}
+
+/** One written word as search indexes it: mapped through synonyms and stemmed, or nothing for a stop word. */
+export function term(word: string): string | undefined {
+  if (word.length <= 1 || STOP.has(word)) return undefined
+  return stem(SYNONYMS[word] ?? word)
+}
+
+/** Lower-cased words of a text, without stop words, mapped through synonyms and stemmed. */
+export function tokens(text: string): string[] {
+  return words(text)
+    .map(term)
+    .filter((w): w is string => w !== undefined)
 }
 
 export function unique<T>(items: Iterable<T>): T[] {
@@ -135,6 +202,34 @@ export function distance(a: string, b: string): number {
     }
   }
   return row[b.length]!
+}
+
+/**
+ * Edit distance that counts swapping two neighbouring letters as one edit ("sue" and "use" are one apart), which is
+ * how most typing mistakes look. Stops early and answers max + 1 once the distance must be larger than max.
+ */
+export function typingDistance(a: string, b: string, max = Infinity): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1
+  let before = Array.from({ length: b.length + 1 }, () => 0)
+  let previous = Array.from({ length: b.length + 1 }, (_, j) => j)
+  let previousSmallest = 0
+  for (let i = 1; i <= a.length; i++) {
+    const current = [i]
+    let smallest = i
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      let d = Math.min(previous[j]! + 1, current[j - 1]! + 1, previous[j - 1]! + cost)
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, before[j - 2]! + 1)
+      current.push(d)
+      if (d < smallest) smallest = d
+    }
+    // A later row grows from this one, or from the one before it through a swap, which costs one more.
+    if (smallest > max && previousSmallest >= max) return max + 1
+    before = previous
+    previous = current
+    previousSmallest = smallest
+  }
+  return Math.min(previous[b.length]!, max + 1)
 }
 
 /** The closest candidates to a name, best first. */

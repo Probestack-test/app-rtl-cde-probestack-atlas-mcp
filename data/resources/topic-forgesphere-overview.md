@@ -31,4 +31,4 @@ Around the lifecycle sit shared services: a specification library and linting ru
 
 **In ForgeSphere:** documentation at `/docs`; the page itself opens from there with Open in platform.
 
-**Related topics:** Why ForgeSphere exists (`forgesphere-why`), Problems ForgeSphere solves (`forgesphere-problems`), ForgeSphere modules (`forgesphere-modules`), The API lifecycle in ForgeSphere (`api-lifecycle`), MCP Access (`mcp-access-overview`), Getting started with ForgeSphere (`getting-started`)
+**Related topics:** Why ForgeSphere exists (`forgesphere-why`), Problems ForgeSphere solves (`forgesphere-problems`), ForgeSphere modules (`forgesphere-modules`), The API lifecycle in ForgeSphere (`api-lifecycle`), MCP Access (`mcp-access-overview`), Getting started with ForgeSphere (`getting-started`), Who uses ProbeStack and what each of them gets (`who-uses-probestack`)

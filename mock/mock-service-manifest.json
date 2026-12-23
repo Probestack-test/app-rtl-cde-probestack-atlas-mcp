@@ -5,7 +5,7 @@
   "targetProtocolVersion" : "2026-07-28",
   "expectedCapabilities" : {
     "tools" : 22,
-    "resources" : 391,
+    "resources" : 393,
     "prompts" : 7
   },
   "contractCoverage" : {
@@ -93,6 +93,8 @@
       "name" : "topic-probestack-overview"
     }, {
       "name" : "topic-probestack-products"
+    }, {
+      "name" : "topic-who-uses-probestack"
     }, {
       "name" : "topic-forgesphere-overview"
     }, {
@@ -191,6 +193,8 @@
       "name" : "topic-mcp-access-security"
     }, {
       "name" : "topic-mcp-virtual-servers"
+    }, {
+      "name" : "topic-mcp-access-roles"
     }, {
       "name" : "topic-delivery-overview"
     }, {

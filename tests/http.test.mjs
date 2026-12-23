@@ -96,7 +96,7 @@ describe('generated MCP capabilities over HTTP', () => {
     try {
       await client.connect(new StreamableHTTPClientTransport(new URL(origin + '/mcp'), { requestInit: { headers } }));
       if (true) expect((await client.listTools()).tools.length).toBe(22);
-      if (true) expect((await client.listResources()).resources.length).toBe(391);
+      if (true) expect((await client.listResources()).resources.length).toBe(393);
       if (true) expect((await client.listPrompts()).prompts.length).toBe(7);
     } finally { await client.close(); }
     console.log('verified generated MCP capabilities over HTTP');

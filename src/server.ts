@@ -341,7 +341,7 @@ export async function invokeToolForTest(name: string, args: Arguments): Promise<
 }
 
 // What the definition shows clients when they connect (server/discover, or initialize for an earlier revision).
-const serverInfo = { name: "probestack-atlas", version: "0.1.0", ...JSON.parse("{\"title\":\"ProbeStack Atlas\"}") };
+const serverInfo = { name: "probestack-atlas", version: "0.2.0", ...JSON.parse("{\"title\":\"ProbeStack Atlas\"}") };
 const serverOptions = JSON.parse("{\"instructions\":\"ProbeStack Atlas explains ProbeStack and its products, above all ForgeSphere: what they are, why they exist, which problems they solve, what every module, page and lifecycle step does, and how to use them. This is the signed-in edition.\",\"capabilities\":{\"logging\":{},\"tools\":{\"listChanged\":false},\"resources\":{\"listChanged\":false},\"prompts\":{\"listChanged\":false}}}");
 
 /** The context of the tool call being run: the second argument a tool handler gets. */

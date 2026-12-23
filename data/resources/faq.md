@@ -36,6 +36,21 @@ No. Migration brings existing microservices from repositories, Apigee proxies an
 ### What is ProbeStack Atlas and what is the difference between its editions?
 Atlas is a knowledge server that explains ProbeStack and ForgeSphere. The public edition answers overview questions without sign-in; the signed-in edition adds every ForgeSphere documentation page, step details, walkthroughs and troubleshooting.
 
+### Why ProbeStack?
+Enterprises now run hundreds of APIs and, increasingly, MCP servers and AI agents that call them. ProbeStack’s products give all of them the same discipline end to end: a designed contract, governed development, real tests, security controls, repeatable delivery and a clear inventory, with one sign-in and one account for every product. ForgeSphere, at the centre, takes each API or MCP server from its first requirement to live traffic.
+
+### Who uses ProbeStack?
+Enterprises that run many APIs, MCP servers and AI agents. In ForgeSphere, developers build and test resources, architects and consumers approve contracts, platform teams set up delivery once for many teams, security and governance review evidence and audit agent access, product owners follow what was delivered, and managers see the portfolio. The other products serve the teams that design, test, secure, inventory, deploy and migrate APIs, MCP servers and agents.
+
+### Who uses ForgeSphere?
+Developers design or import a contract, generate a service or MCP server and work through tests and review. Architects and consumers review and approve contracts before code is written. Platform teams set up connectors, delivery profiles, templates and workflows once for many teams. Security and governance enforce linting rules, review evidence, approve third-party MCP servers and audit agent access. Product owners let consumers try a contract’s mock before it is built. Managers see the portfolio, what is blocked and what is waiting for approval.
+
+### Who uses MCP Access?
+Everyone whose AI agents call MCP servers: each agent connects with a key of its own or by signing in, and never gets more access than the person it acts for. Grants say who may use which tools of a server; a second person approves calls to destructive or high-risk tools; security and governance approve third-party servers and audit every call; managers follow usage and estimated cost on the MCP dashboard.
+
+### How do I connect an agent to an MCP server?
+Through MCP Access. The agent calls the server’s MCP Access address with a key of its own, or by signing in from the browser with your ForgeSphere account; Connect an agent in ForgeSphere sets it up. Every call is then checked against the access of the person behind it, and recorded.
+
 ### My agent is refused when it calls an MCP server. What should I check?
 Check, in order: that the server is live in the environment the agent uses; that the key has not expired or been replaced or revoked; that you have a grant for that tool in that environment (Check access shows it); that no block, suspension or limit under Config, Controls applies; that a third-party server is approved and its credential is set up; and, for sign-in tokens, that the client application is registered. The MCP dashboard’s Why calls were refused shows the reason of each refusal.
 
@@ -65,3 +80,6 @@ Who called, through which agent, which tool, and how it ended. Answers from serv
 
 ### Validation passed. Does that mean my API is correct?
 No. Validation is evidence about the specification and the configured rules. The implementation is checked later by tests, code analysis and code review.
+
+### Who decides who may use an MCP server?
+The server’s owner gives and changes access per environment on the server’s page, and asks in access reviews whether each person and agent should keep it. The application owner, or an organization administrator on their behalf, decides on third-party servers. Organization administrators also register the client applications that may call with a token, and set up the sign-in or the shared key of Gallery servers.
