@@ -1,0 +1,2956 @@
+{
+  "manifestVersion" : 1,
+  "server" : {
+    "name" : "probestack-atlas",
+    "title" : "ProbeStack Atlas",
+    "version" : "0.1.0",
+    "description" : "Answers questions about ProbeStack and ForgeSphere: what they are, why they exist and how to use them."
+  },
+  "mcp" : {
+    "path" : "/mcp",
+    "transport" : "streamable-http",
+    "protocolVersion" : "2026-07-28"
+  },
+  "auth" : {
+    "type" : "none"
+  },
+  "mcpAccess" : {
+    "proof" : "%%MCP_ACCESS_PROOF%%",
+    "header" : "X-MCP-Access-Token",
+    "address" : "%%MCP_ACCESS_ADDRESS%%"
+  },
+  "health" : "/health",
+  "tools" : [ {
+    "name" : "about_atlas",
+    "title" : "About ProbeStack Atlas",
+    "description" : "What ProbeStack Atlas is, what it can answer, which edition this is (public or signed-in) and how to get the full edition.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "search_knowledge",
+    "title" : "Search ProbeStack and ForgeSphere knowledge",
+    "description" : "Ranked search over topics, products, glossary, FAQ, walkthroughs and (signed-in) every ForgeSphere documentation page and section. Use it first when you do not know which topic or page answers a question.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "query" : {
+          "type" : "string",
+          "description" : "What to look for, in plain words, e.g. \"how do agent keys expire\" or \"contract approval\".",
+          "maxLength" : 300
+        },
+        "kind" : {
+          "type" : "string",
+          "description" : "Only this kind of result.",
+          "maxLength" : 300,
+          "enum" : [ "topic", "doc", "glossary", "faq", "product", "walkthrough", "recommendation" ]
+        },
+        "limit" : {
+          "type" : "integer",
+          "description" : "How many results, 1 to 25. Default 8.",
+          "minimum" : 1,
+          "maximum" : 25
+        }
+      },
+      "required" : [ "query" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "list_topics",
+    "title" : "List topics",
+    "description" : "Lists the topics this edition holds, optionally of one category, with their ids for get_topic.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "category" : {
+          "type" : "string",
+          "description" : "Only topics of this category.",
+          "maxLength" : 300,
+          "enum" : [ "atlas", "company", "forgesphere", "lifecycle", "resources", "specifications", "quality", "mcp", "mcp-access", "delivery", "migration", "administration" ]
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "get_topic",
+    "title" : "Read a topic",
+    "description" : "Reads one topic in full by its id (from list_topics or search_knowledge). Set includeDiagrams to also get its diagrams as images.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "string",
+          "description" : "Topic id, e.g. \"forgesphere-overview\" or \"mcp-access-overview\".",
+          "maxLength" : 300
+        },
+        "includeDiagrams" : {
+          "type" : "boolean",
+          "description" : "Also return the topic’s diagrams as PNG images. Default false."
+        }
+      },
+      "required" : [ "id" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "platform_overview",
+    "title" : "Overview of ProbeStack or ForgeSphere",
+    "description" : "A short overview of ProbeStack (the company and its products) or ForgeSphere (the API, MCP and agentic AI lifecycle product), with its overview diagram as an image.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "subject" : {
+          "type" : "string",
+          "description" : "What to explain.",
+          "maxLength" : 300,
+          "enum" : [ "probestack", "forgesphere" ]
+        },
+        "includeDiagram" : {
+          "type" : "boolean",
+          "description" : "Return the overview diagram as a PNG image too. Default true."
+        }
+      },
+      "required" : [ "subject" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "list_products",
+    "title" : "List ProbeStack products",
+    "description" : "Every ProbeStack product with its category and one-line purpose.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "explain_product",
+    "title" : "Explain a ProbeStack product",
+    "description" : "What one ProbeStack product is for and which problems it solves, e.g. \"ForgeSphere\", \"ForgeFuzz\" or \"ForgeShift Cloud Migration\".",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "name" : {
+          "type" : "string",
+          "description" : "Product name or id.",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "name" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "problems_solved",
+    "title" : "Problems ForgeSphere solves",
+    "description" : "Why ForgeSphere exists and which problems it solves, optionally from the point of view of one role.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "role" : {
+          "type" : "string",
+          "description" : "Whose point of view.",
+          "maxLength" : 300,
+          "enum" : [ "developer", "architect", "platform-team", "security", "product-owner", "manager" ]
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "list_resource_types",
+    "title" : "List resource types",
+    "description" : "The kinds of resource ForgeSphere takes through a lifecycle (microservice, Apigee proxy, Kong service, MCP server and others), with what each is for.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "lifecycle_overview",
+    "title" : "The API lifecycle, step by step",
+    "description" : "The lifecycle steps in order, with what each step does and leaves behind, for all resources or for one resource type. Returns the lifecycle diagram as an image too.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "resourceType" : {
+          "type" : "string",
+          "description" : "A resource type, e.g. \"microservice\", \"apigee-proxy\", \"kong-gateway-service\", \"mcp\". Leave out for the shared lifecycle.",
+          "maxLength" : 300
+        },
+        "includeDiagram" : {
+          "type" : "boolean",
+          "description" : "Return the lifecycle diagram as a PNG image too. Default true."
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "glossary",
+    "title" : "Glossary",
+    "description" : "Defines a ProbeStack or ForgeSphere term (e.g. \"grant\", \"delivery profile\", \"virtual server\"), or lists every term when none is given.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "term" : {
+          "type" : "string",
+          "description" : "The term to define. Leave out to list all terms.",
+          "maxLength" : 300
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "faq",
+    "title" : "Frequently asked questions",
+    "description" : "Answers to common questions about ProbeStack and ForgeSphere. Give a question to get the closest answers, or nothing to list all questions.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "question" : {
+          "type" : "string",
+          "description" : "The question, in your own words.",
+          "maxLength" : 300
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "recommend",
+    "title" : "What should I use for…",
+    "description" : "Recommends the ForgeSphere feature, resource type or product for a need, e.g. \"give an agent read-only access to our order API\" or \"move Apigee proxies to ForgeSphere\", with why and what else to consider.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "need" : {
+          "type" : "string",
+          "description" : "What you want to achieve.",
+          "maxLength" : 500
+        }
+      },
+      "required" : [ "need" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "compare",
+    "title" : "Compare two options",
+    "description" : "Compares two ForgeSphere options side by side, e.g. \"Apigee proxy\" vs \"Kong gateway service\", \"agent key\" vs \"sign-in from the agent\", \"template\" vs \"from scratch\", \"migration\" vs \"onboarding\".",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "a" : {
+          "type" : "string",
+          "description" : "The first option.",
+          "maxLength" : 300
+        },
+        "b" : {
+          "type" : "string",
+          "description" : "The second option.",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "a", "b" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "list_diagrams",
+    "title" : "List diagrams",
+    "description" : "The diagrams this edition can return as images, with their ids for get_diagram.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : { },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "get_diagram",
+    "title" : "Get a diagram",
+    "description" : "Returns one diagram as a PNG image together with a text explanation of everything it shows (for clients that show only text).",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "string",
+          "description" : "Diagram id from list_diagrams, e.g. \"platform-overview\" or \"mcp-access-request-flow\".",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "id" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "list_doc_pages",
+    "title" : "List ForgeSphere documentation pages",
+    "description" : "Lists ForgeSphere documentation pages, optionally of one group (e.g. \"MCP Access\", \"CI/CD\", \"Specifications\"), with the path to read each.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "group" : {
+          "type" : "string",
+          "description" : "Only pages of this group.",
+          "maxLength" : 300
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "get_doc_page",
+    "title" : "Read a ForgeSphere documentation page",
+    "description" : "Reads a ForgeSphere documentation page by its path. Accepts a platform route (also with ids in it, e.g. /resources/mcp/123/requirements), a /docs address or a full address. Optionally only some sections.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "path" : {
+          "type" : "string",
+          "description" : "The ForgeSphere path or address, e.g. \"/resources/mcp-services/connect\".",
+          "maxLength" : 300
+        },
+        "sections" : {
+          "type" : "string",
+          "description" : "Comma-separated section ids to return, e.g. \"procedure,checks\". Leave out for the whole page.",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "path" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "explain_page",
+    "title" : "What does this ForgeSphere page do?",
+    "description" : "For a ForgeSphere page path (as seen in the browser), explains what the page is for, what to have ready, how to use it step by step and what to check. Shorter than get_doc_page.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "path" : {
+          "type" : "string",
+          "description" : "The ForgeSphere path or address of the page.",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "path" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "get_lifecycle_step",
+    "title" : "Details of one lifecycle step",
+    "description" : "Everything about one lifecycle step of one resource type: what it does, the options, the step-by-step guide and troubleshooting, e.g. resourceType \"mcp\", step \"requirements\".",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "resourceType" : {
+          "type" : "string",
+          "description" : "Resource type, e.g. \"microservice\", \"apigee-proxy\", \"apigee-shared-flow\", \"kong-gateway-service\", \"forgesphere-proxy\", \"forgesphere-function\", \"mcp\".",
+          "maxLength" : 300
+        },
+        "step" : {
+          "type" : "string",
+          "description" : "The step, by id or name, e.g. \"design\", \"contract\", \"Code Review\", \"step 7\".",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "resourceType", "step" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "get_walkthrough",
+    "title" : "Guided walkthrough",
+    "description" : "A guided walkthrough for a goal, step by step with the ForgeSphere page for each step, e.g. \"connect an agent to an MCP server\" or \"onboard a microservice\". Leave goal out to list walkthroughs.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "goal" : {
+          "type" : "string",
+          "description" : "The goal or walkthrough id.",
+          "maxLength" : 300
+        }
+      },
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  }, {
+    "name" : "troubleshoot",
+    "title" : "Troubleshoot a problem",
+    "description" : "Finds the checks and troubleshooting advice from ForgeSphere’s documentation that match a problem, e.g. \"agent gets 401 from MCP server\" or \"template is disabled\". Give a page path to look there first.",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "problem" : {
+          "type" : "string",
+          "description" : "What goes wrong, in your own words.",
+          "maxLength" : 500
+        },
+        "path" : {
+          "type" : "string",
+          "description" : "The ForgeSphere page where it happens, if known.",
+          "maxLength" : 300
+        }
+      },
+      "required" : [ "problem" ],
+      "additionalProperties" : false
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "destructiveHint" : false,
+      "idempotentHint" : true,
+      "openWorldHint" : false
+    }
+  } ],
+  "resources" : [ {
+    "uri" : "atlas://about",
+    "name" : "about",
+    "title" : "About ProbeStack Atlas",
+    "description" : "What Atlas is and which edition this is.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://glossary",
+    "name" : "glossary",
+    "title" : "Glossary",
+    "description" : "Every term this edition defines.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://faq",
+    "name" : "faq",
+    "title" : "Frequently asked questions",
+    "description" : "Every question and answer this edition holds.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/atlas-about",
+    "name" : "topic-atlas-about",
+    "title" : "About ProbeStack Atlas",
+    "description" : "ProbeStack Atlas is a knowledge server for AI agents and the people using them: it explains ProbeStack and ForgeSphere, from the big picture down to a single page or lifecycle step.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/probestack-overview",
+    "name" : "topic-probestack-overview",
+    "title" : "ProbeStack at a glance",
+    "description" : "ProbeStack builds products for the whole life of APIs, MCP servers and AI agents: designing, building, testing, securing, deploying, inventorying and migrating them. ForgeSphere is the lifecycle product at the centre.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/probestack-products",
+    "name" : "topic-probestack-products",
+    "title" : "The ProbeStack products",
+    "description" : "Every ProbeStack product in one line, grouped by platform, and how they relate to ForgeSphere.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/forgesphere-overview",
+    "name" : "topic-forgesphere-overview",
+    "title" : "What ForgeSphere is",
+    "description" : "ForgeSphere is ProbeStack’s lifecycle product for APIs, MCP servers and the AI agents that use them. It takes each resource from application onboarding and an agreed contract through generated code, tests, review and deployment, and keeps the evidence of every step in one place.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/forgesphere-why",
+    "name" : "topic-forgesphere-why",
+    "title" : "Why ForgeSphere exists",
+    "description" : "APIs and MCP servers are usually built with a dozen disconnected tools, and agents now call them directly. ForgeSphere exists so that every interface follows one governed path, with its evidence in one place, and so that agents get the same controls people do.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/forgesphere-problems",
+    "name" : "topic-forgesphere-problems",
+    "title" : "Problems ForgeSphere solves",
+    "description" : "The concrete problems ForgeSphere removes, in short and for each role.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/forgesphere-modules",
+    "name" : "topic-forgesphere-modules",
+    "title" : "ForgeSphere modules",
+    "description" : "The parts of ForgeSphere and what each is for: from the dashboard and onboarding through the resource lifecycles and MCP Access to delivery, specifications and management.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/getting-started",
+    "name" : "topic-getting-started",
+    "title" : "Getting started with ForgeSphere",
+    "description" : "The first steps for a new user: sign in, choose your workspace, find or onboard your application, then create your first resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/workspace-and-access",
+    "name" : "topic-workspace-and-access",
+    "title" : "Workspace, roles and account",
+    "description" : "How your workspace (business unit, project, application) and your roles decide what ForgeSphere shows you, and where to check them.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/dashboard",
+    "name" : "topic-dashboard",
+    "title" : "The dashboard",
+    "description" : "The dashboard shows your API portfolio: resources by lifecycle and delivery state, approvals waiting, resources that need attention, quality and delivery health, and trends.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/api-lifecycle",
+    "name" : "topic-api-lifecycle",
+    "title" : "The API lifecycle in ForgeSphere",
+    "description" : "A resource moves through eleven steps, from onboarding to a delivery summary, and delivery carries on after them: deploy to development, promote, monitor and trace. A rejected contract goes back to design; a rejected merge request goes back to development.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/resource-journey",
+    "name" : "topic-resource-journey",
+    "title" : "From onboarding to deployment",
+    "description" : "How one resource moves through ForgeSphere: establish ownership, define the contract, agree and implement it, verify and deliver it, then run it.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/resource-types",
+    "name" : "topic-resource-types",
+    "title" : "Resource types",
+    "description" : "ForgeSphere manages seven kinds of resource. Each has its own catalog and workflow, and each belongs to an application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/application-onboarding",
+    "name" : "topic-application-onboarding",
+    "title" : "Application onboarding",
+    "description" : "An application gives every resource its business unit, project, owners, contacts and consumers. Applications are onboarded and maintained first; each resource then selects its application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-onboarding",
+    "name" : "topic-step-onboarding",
+    "title" : "Step 1: Onboarding a resource",
+    "description" : "The first step of every resource: choose its application, name it and check that consumers and connectors are ready. A new draft can also start from a development template here.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-requirements",
+    "name" : "topic-step-requirements",
+    "title" : "Step 2: Requirement",
+    "description" : "Record what the resource must do, the quality it must reach and who may use it, so the contract and tests can be checked against it. For an MCP server this step is MCP Behavior & Access, where you choose what the server is built from.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-design",
+    "name" : "topic-step-design",
+    "title" : "Step 3: API design",
+    "description" : "Choose the contract the resource will keep: an OpenAPI specification for a microservice or gateway resource, an MCP Server Definition for an MCP server. The selected contract feeds validation, the mock and development.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-validation",
+    "name" : "topic-step-validation",
+    "title" : "Step 4: Design validation",
+    "description" : "Lints the selected specification against the organisation’s rules and shows the findings and score. Fix findings before asking consumers to rely on the design.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-mock",
+    "name" : "topic-step-mock",
+    "title" : "Step 5: Mock service",
+    "description" : "Generates a mock service from the contract so reviewers and consumers can try the API, or an MCP server’s tools, before the real implementation exists.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-contract",
+    "name" : "topic-step-contract",
+    "title" : "Step 6: Contract testing and approval",
+    "description" : "Architects and consumers review the contract, with its validation evidence and mock, and approve or reject it. A rejected contract goes back to design.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-development",
+    "name" : "topic-step-development",
+    "title" : "Step 7: Development and generation",
+    "description" : "Turns the approved contract and the implementation settings into code: the service, proxy, gateway bundle or MCP server is generated, pushed to its repository and built by the delivery pipeline, with the first deployment to DEV.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-testing",
+    "name" : "topic-step-testing",
+    "title" : "Step 8: Test cases",
+    "description" : "Checks that the generated tests are ready to run, runs them, and records the results and coverage.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-analysis",
+    "name" : "topic-step-analysis",
+    "title" : "Step 9: Code analysis",
+    "description" : "Runs static analysis and the governance scan on the resource’s code and records the findings, before code review.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-review",
+    "name" : "topic-step-review",
+    "title" : "Step 10: Code review",
+    "description" : "A merge request is raised for the resource’s code and a reviewer decides, with the diff, tests and analysis evidence side by side. A rejected merge request goes back to development.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/step-completion",
+    "name" : "topic-step-completion",
+    "title" : "Step 11: Complete",
+    "description" : "The delivery summary of the whole lifecycle: a hand-off point to check identity, contract, code, approvals, tests and the delivery result.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/managing-resources",
+    "name" : "topic-managing-resources",
+    "title" : "Managing an existing resource",
+    "description" : "What you can do with a resource that already exists: view its details, clone it, create a version, see its deployment history, edit its code and read its activity.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/microservices",
+    "name" : "topic-microservices",
+    "title" : "Microservices",
+    "description" : "A microservice in ForgeSphere is a REST service built from its OpenAPI contract: designed, validated, mocked and approved first, then generated with its tests and pipeline, reviewed and deployed.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/gateways-and-proxies",
+    "name" : "topic-gateways-and-proxies",
+    "title" : "Gateways and proxies",
+    "description" : "ForgeSphere manages API gateway resources on Apigee, Kong and its own gateway with the same contract-first lifecycle as services: Apigee proxies and shared flows, Kong gateway services, ForgeSphere gateway APIs and functions.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/compare-apigee-kong",
+    "name" : "topic-compare-apigee-kong",
+    "title" : "Apigee proxy or Kong service",
+    "description" : "Both are full contract-first lifecycles in ForgeSphere; the choice usually follows the gateway your organisation already runs.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-overview",
+    "name" : "topic-mcp-overview",
+    "title" : "MCP in ForgeSphere",
+    "description" : "The Model Context Protocol (MCP) lets AI agents use tools, read resources and follow prompts offered by MCP servers. ForgeSphere builds MCP servers with the same lifecycle as APIs, and MCP Access governs how agents reach them.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-servers",
+    "name" : "topic-mcp-servers",
+    "title" : "Building MCP servers",
+    "description" : "An MCP server in ForgeSphere starts from what you already have, an API or nothing at all, and goes through design, validation, mock, contract approval, generation and deployment, testing, code analysis and code review and release.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-builder",
+    "name" : "topic-mcp-builder",
+    "title" : "MCP Builder: generation, credentials, connecting and distribution",
+    "description" : "After design and approval, the MCP Builder generates and deploys the server, keeps its keys and credentials per environment, writes the setup for agents, and builds a registry manifest.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/gateway-configuration",
+    "name" : "topic-gateway-configuration",
+    "title" : "Gateway and source-control configuration",
+    "description" : "Configuration pages for Apigee, Kong and the ForgeSphere gateway, and for source control, used by gateway and repository workflows.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/spec-sources",
+    "name" : "topic-spec-sources",
+    "title" : "Bringing in or building a specification",
+    "description" : "Every resource is built from a contract. ForgeSphere offers four ways in: import a file, import from a link, create it in a designer, or, for APIs, generate a draft with AI from your requirements.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/designers",
+    "name" : "topic-designers",
+    "title" : "The OpenAPI and MCP designers",
+    "description" : "Create builds a specification inside the design step: the OpenAPI designer for APIs, the MCP designer for MCP servers. The result is listed under Imported Specs and selected for the design.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/spec-library",
+    "name" : "topic-spec-library",
+    "title" : "Specification library and data models",
+    "description" : "The Spec Library holds the organisation’s reusable contracts, organised by business domain and published through review; the data model catalog holds reusable schemas.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/quality-overview",
+    "name" : "topic-quality-overview",
+    "title" : "Quality checks across the lifecycle",
+    "description" : "ForgeSphere checks a resource at every stage: linting of the contract, a mock to try it, contract testing and approval, generated tests, code analysis and code review. Each check leaves evidence that the next step relies on.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/linting-and-validation",
+    "name" : "topic-linting-and-validation",
+    "title" : "Linting and validation rules",
+    "description" : "Linting keeps the organisation’s rules, the weight of each finding and the score a run must reach in one place, so every design validation is scored the same way. Validation rule sets are versioned with their revision history.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/contract-testing-and-approval",
+    "name" : "topic-contract-testing-and-approval",
+    "title" : "Contract reviews and approvals",
+    "description" : "Contract approvals record separate architect and consumer decisions on a specification. Reviewers work from the contract review inbox; consumers outside ForgeSphere respond through a secure link.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/testing-workspace",
+    "name" : "topic-testing-workspace",
+    "title" : "The API test workspace",
+    "description" : "The test workspace sends single requests, runs collections in order, runs load tests and keeps the history of every run; advanced testing opens ForgeFuzz.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-overview",
+    "name" : "topic-mcp-access-overview",
+    "title" : "MCP Access",
+    "description" : "MCP Access stands between AI agents and MCP servers. Every call an agent makes is checked against the access of the person (or workload) it acts for, held for approval when the tool is risky, limited when it is too frequent, and recorded.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-grants",
+    "name" : "topic-mcp-access-grants",
+    "title" : "Grants: who may use what",
+    "description" : "Access to an MCP server is given per environment and per tool. A grant names a person, an MCP role or a workload, what it covers, and optional limits and dates. Roles from company groups, a shared credential and blocks narrow it further.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-agent-keys",
+    "name" : "topic-mcp-access-agent-keys",
+    "title" : "Agent keys and connecting an agent",
+    "description" : "Each agent connects to a server with a key of its own, or by signing in from the browser. A key is shown once, expires, can be limited to part of your access, and can be replaced or revoked without touching other agents.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-sign-in",
+    "name" : "topic-mcp-access-sign-in",
+    "title" : "Sign-in from agents",
+    "description" : "Instead of a key, an agent can sign in: it opens your browser, you sign in and allow it, and it then acts with your ForgeSphere access and nothing more. Organizations choose which client applications may sign in and can use their own company sign-in.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-controls",
+    "name" : "topic-mcp-access-controls",
+    "title" : "Controls: suspensions, blocks and limits",
+    "description" : "Organization administrators can stop or cap access at once, whatever was granted: suspend, block, set limits and offboard people who left. Each change needs a reason and is recorded.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-approvals",
+    "name" : "topic-mcp-access-approvals",
+    "title" : "Approvals in MCP Access",
+    "description" : "Three kinds of approval: access requests from people who need a server, third-party servers before anyone can use them, and single calls to destructive or high-risk tools before they run.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-third-party",
+    "name" : "topic-mcp-access-third-party",
+    "title" : "Third-party MCP servers",
+    "description" : "A third-party MCP server runs outside your organization and may see your data, so it is approved before any agent can reach it through MCP Access, and approval runs out on a date.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-gallery",
+    "name" : "topic-mcp-gallery",
+    "title" : "MCP Gallery and catalog",
+    "description" : "The Gallery lists every MCP server you can add: ready-made servers for services your organization already uses, and public third-party servers from the MCP Registry. The older MCP catalog address now opens the Gallery’s public servers.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-audit",
+    "name" : "topic-mcp-access-audit",
+    "title" : "Audit, usage and changes",
+    "description" : "MCP Access records every call (who, through which agent, which tool, how it ended) and every change to access. What a server sends back is never recorded; arguments only when the owner keeps them, masked.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-dashboard",
+    "name" : "topic-mcp-access-dashboard",
+    "title" : "MCP dashboard and estimated cost",
+    "description" : "The MCP dashboard shows how MCP servers are used: calls allowed, denied and failed, latency, people, agents, clients and tools, and why calls were refused. The cost view estimates what calls cost by server, person, day or tool.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-access-security",
+    "name" : "topic-mcp-access-security",
+    "title" : "Security posture, alerts and request checks",
+    "description" : "MCP Access shows which protections are on for the organization and each server, raises alerts on unusual calls, checks requests for secrets and answers for personal data and text written to steer the model, and quarantines what it stops.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/mcp-virtual-servers",
+    "name" : "topic-mcp-virtual-servers",
+    "title" : "Virtual servers and workspaces",
+    "description" : "A virtual server is one address offering tools of several MCP servers; it grants nothing by itself. A workspace offers a team’s repositories as one MCP server, made on demand, behind the same access checks and audit.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/delivery-overview",
+    "name" : "topic-delivery-overview",
+    "title" : "Delivery: CI/CD, connectors and deployment",
+    "description" : "Delivery in ForgeSphere is set up once and reused: connectors reach source control, clouds, clusters and gateways; delivery profiles describe how a type of resource is built and deployed; profiles are applied to applications; resources then deploy to DEV and are promoted.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/cicd-and-connectors",
+    "name" : "topic-cicd-and-connectors",
+    "title" : "CI/CD automation and connectors",
+    "description" : "Connectors hold verified connections to providers; delivery profiles are built from them, versioned, and applied to applications. Access to both comes from roles granted centrally.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/deployment-and-promotion",
+    "name" : "topic-deployment-and-promotion",
+    "title" : "Deployment and promotion",
+    "description" : "The deployment workspace follows a resource through Prepare, Dispatch and Deploy, with the evidence of each stage; deployment history keeps every attempt for investigation.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/governance-monitoring-tracing",
+    "name" : "topic-governance-monitoring-tracing",
+    "title" : "Governance, monitoring and tracing",
+    "description" : "After delivery: service governance for the microservice inventory, gateway monitoring for Apigee and Kong traffic, and request tracing for Kong.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/development-templates-overview",
+    "name" : "topic-development-templates-overview",
+    "title" : "Development templates",
+    "description" : "A development template is a published, versioned starting point for new resources of one application: a microservice, an Apigee proxy, a Kong service or an MCP server. It supplies the specification or server source and the development settings, so a first DEV deployment needs only a name and the CI/CD setup.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/development-templates",
+    "name" : "topic-development-templates",
+    "title" : "Using and managing development templates",
+    "description" : "How templates are created, versioned and published, what each holds per resource type, what a resource made from one locks and fills, and the DEV-only release gate.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/application-workflows",
+    "name" : "topic-application-workflows",
+    "title" : "Application workflows",
+    "description" : "Workflow templates define which lifecycle steps a resource type has, and are assigned to applications. They are versioned rather than replaced, so their history stays.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/migration-overview",
+    "name" : "topic-migration-overview",
+    "title" : "Migration into ForgeSphere",
+    "description" : "Migration brings assets that already exist, such as services in repositories, Apigee proxies or Kong Konnect services, into ForgeSphere’s managed lifecycle. Onboarding, by contrast, starts a new resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/migration",
+    "name" : "topic-migration",
+    "title" : "Running a migration",
+    "description" : "The stages of each migration path, what to check in each, and how to follow progress.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/approvals-hub",
+    "name" : "topic-approvals-hub",
+    "title" : "The approvals hub",
+    "description" : "Approvals collects every decision waiting for people: contract reviews, merge requests, MCP access requests, third-party MCP servers and held MCP calls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/audit-and-activity",
+    "name" : "topic-audit-and-activity",
+    "title" : "Audit logs and activity",
+    "description" : "Audit logs let you search operational audit messages for an investigation; the activity hub shows activity across resources, each event in context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://topics/data-access",
+    "name" : "topic-data-access",
+    "title" : "Data access",
+    "description" : "Data access lets you browse database connections and work with their databases, collections, tables and records, within what your role allows.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://diagrams/platform-overview.png",
+    "name" : "diagram-platform-overview",
+    "title" : "ProbeStack platform overview",
+    "description" : "Three columns of ProbeStack products: API Unified Platform, AI Platform and Migration Platform, each product with its icon and purpose.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/forgesphere-module-map.png",
+    "name" : "diagram-forgesphere-module-map",
+    "title" : "ForgeSphere module map",
+    "description" : "Five columns of ForgeSphere modules: Plan and own, Build, Agents, Deliver and run, Govern.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/api-lifecycle-steps.png",
+    "name" : "diagram-api-lifecycle-steps",
+    "title" : "The API lifecycle, step by step",
+    "description" : "Eleven numbered lifecycle steps from Onboarding to Complete, each with what it leaves behind, followed by deploy to dev, promote and monitor; two return paths for rejections.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/resource-journey.png",
+    "name" : "diagram-resource-journey",
+    "title" : "From onboarding to deployment",
+    "description" : "Four phases of a resource’s journey: establish ownership, define the contract, agree and implement, verify and deliver, then deploy and promote.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/mcp-access-request-flow.png",
+    "name" : "diagram-mcp-access-request-flow",
+    "title" : "How an agent’s call goes through MCP Access",
+    "description" : "An agent calls MCP Access, which checks identity, grants, limits and approvals before forwarding the call to the MCP server; the answer is checked on the way back and every call is audited.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/mcp-access-decision.png",
+    "name" : "diagram-mcp-access-decision",
+    "title" : "How MCP Access decides a call",
+    "description" : "A column of checks MCP Access makes on each call, from identity to limits and approval, each with what happens when it fails.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/spec-sources.png",
+    "name" : "diagram-spec-sources",
+    "title" : "Four ways in, one selected specification",
+    "description" : "Four ways to get a specification into ForgeSphere: import a file, import from a URL, create in a designer, or generate with AI, ending in the specification selected for the design.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/template-route.png",
+    "name" : "diagram-template-route",
+    "title" : "Starting from a development template",
+    "description" : "Five steps of the template route: choose a template, name the resource, generate and deploy to DEV, finish the deferred steps, promote beyond DEV.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/cicd-delivery-chain.png",
+    "name" : "diagram-cicd-delivery-chain",
+    "title" : "How delivery is set up",
+    "description" : "Connectors feed delivery profiles, which are applied to applications, whose resources are deployed to DEV and promoted.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/mcp-server-lifecycle.png",
+    "name" : "diagram-mcp-server-lifecycle",
+    "title" : "The MCP server lifecycle",
+    "description" : "Eleven numbered steps of an MCP server in ForgeSphere, from onboarding and MCP behavior and access to code review and release and completion, then going live in MCP Access.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/migration-paths.png",
+    "name" : "diagram-migration-paths",
+    "title" : "Migration paths into ForgeSphere",
+    "description" : "Three migration paths: microservices from repositories, Apigee proxies from an Apigee runtime, and Kong services from Kong Konnect, each with its stages.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/contract-approval.png",
+    "name" : "diagram-contract-approval",
+    "title" : "Contract testing and approval",
+    "description" : "Design and validation lead to a mock, then to architect and consumer approval; a rejection returns the contract to design.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://diagrams/mcp-generation-pipeline.png",
+    "name" : "diagram-mcp-generation-pipeline",
+    "title" : "MCP server generation and deployment",
+    "description" : "Six steps from saving the generation settings to the deployed MCP server: save sections, generate, commit and push, build and test, publish the image, deploy.",
+    "mimeType" : "image/png"
+  }, {
+    "uri" : "atlas://walkthroughs/onboard-a-microservice",
+    "name" : "walkthrough-onboard-a-microservice",
+    "title" : "Onboard a new microservice from scratch",
+    "description" : "Take a new REST service from nothing to its first DEV deployment.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/start-from-a-template",
+    "name" : "walkthrough-start-from-a-template",
+    "title" : "Start a resource from a development template",
+    "description" : "Reach a first DEV deployment quickly with a template, then finish the deferred steps.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/build-mcp-server-from-api",
+    "name" : "walkthrough-build-mcp-server-from-api",
+    "title" : "Turn an existing API into an MCP server",
+    "description" : "Expose chosen operations of an existing API as MCP tools that agents can call through MCP Access.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/connect-an-agent",
+    "name" : "walkthrough-connect-an-agent",
+    "title" : "Connect an agent to an MCP server",
+    "description" : "Let your agent call an MCP server through MCP Access, with its own key or by signing in.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/add-a-third-party-server",
+    "name" : "walkthrough-add-a-third-party-server",
+    "title" : "Add a third-party MCP server",
+    "description" : "Make a server run by someone else available to your organization’s agents, safely.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/set-up-cicd",
+    "name" : "walkthrough-set-up-cicd",
+    "title" : "Set up CI/CD for an application",
+    "description" : "Prepare an application so its resources can be generated, built and deployed.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/migrate-apigee-proxies",
+    "name" : "walkthrough-migrate-apigee-proxies",
+    "title" : "Migrate Apigee proxies",
+    "description" : "Bring proxies that already run on Apigee into ForgeSphere’s lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://walkthroughs/review-a-contract",
+    "name" : "walkthrough-review-a-contract",
+    "title" : "Review and approve a contract",
+    "description" : "Decide on a contract sent to you for architect or consumer review.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/",
+    "name" : "doc-home",
+    "title" : "Build with confidence.",
+    "description" : "Your guide to designing, building, and delivering APIs. Find your workflow, understand every step, and move straight into the platform.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/dashboard",
+    "name" : "doc-dashboard",
+    "title" : "Dashboard",
+    "description" : "Understand your API portfolio, identify work that needs attention, and move from a portfolio metric to the resource behind it.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/onboard",
+    "name" : "doc-onboard",
+    "title" : "Application onboarding",
+    "description" : "Establish the application context that connects resources to their business unit, owners, consumers, and delivery responsibilities.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/onboard/application",
+    "name" : "doc-onboard-application",
+    "title" : "Application details",
+    "description" : "Review application identity, ownership, support contacts, and audit information before using the application in a resource workflow.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle",
+    "name" : "doc-lifecycle",
+    "title" : "The resource lifecycle",
+    "description" : "Understand how application ownership, API contracts, implementation, and delivery fit together across resource types.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/specification-source",
+    "name" : "doc-lifecycle-specification-source",
+    "title" : "Bring in or build a specification",
+    "description" : "Already have a spec? Upload it or import it from a link and carry on. Don’t have one? Build it right here in ForgeSphere, step by step, and move on.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/create-from-template",
+    "name" : "doc-lifecycle-create-from-template",
+    "title" : "Create a resource from a template",
+    "description" : "A microservice, Apigee proxy, Kong service or MCP server can start from a published development template of its application. The template supplies the specification or server source and the Step 7 settings, so the first DEV deployment needs only a name and the CI/CD setup.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/onboarding",
+    "name" : "doc-lifecycle-onboarding",
+    "title" : "Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/requirements",
+    "name" : "doc-lifecycle-requirements",
+    "title" : "Requirement",
+    "description" : "Business behavior, quality targets, and access controls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/design",
+    "name" : "doc-lifecycle-design",
+    "title" : "API Design",
+    "description" : "Selected API contract and protocol settings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/validation",
+    "name" : "doc-lifecycle-validation",
+    "title" : "API Design Validation",
+    "description" : "Specification readiness and linting outcome.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/mock",
+    "name" : "doc-lifecycle-mock",
+    "title" : "Mock Service",
+    "description" : "Mock service identity and generation state.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/contract",
+    "name" : "doc-lifecycle-contract",
+    "title" : "Contract Testing & Approval",
+    "description" : "Architect and consumer contract approvals.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/development",
+    "name" : "doc-lifecycle-development",
+    "title" : "API Development",
+    "description" : "Framework, source control, infrastructure, and pipeline setup.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/testing",
+    "name" : "doc-lifecycle-testing",
+    "title" : "Test Cases",
+    "description" : "Generated test assets and execution readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/analysis",
+    "name" : "doc-lifecycle-analysis",
+    "title" : "Code Analysis",
+    "description" : "Static analysis target, run state, and findings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/review",
+    "name" : "doc-lifecycle-review",
+    "title" : "Code Review",
+    "description" : "Branching strategy and code review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/completion",
+    "name" : "doc-lifecycle-completion",
+    "title" : "Complete",
+    "description" : "Final delivery summary across the lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/view",
+    "name" : "doc-lifecycle-view",
+    "title" : "Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/clone",
+    "name" : "doc-lifecycle-clone",
+    "title" : "Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/version",
+    "name" : "doc-lifecycle-version",
+    "title" : "Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/deployments",
+    "name" : "doc-lifecycle-deployments",
+    "title" : "Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/editor",
+    "name" : "doc-lifecycle-editor",
+    "title" : "Code workspace",
+    "description" : "Inspect and edit resource source files in the code workspace supported by this resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/lifecycle/activity",
+    "name" : "doc-lifecycle-activity",
+    "title" : "Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice",
+    "name" : "doc-resources-microservice",
+    "title" : "Microservice",
+    "description" : "Design, validate, develop, and review a microservice through a guided lifecycle, with application ownership and delivery evidence kept in context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/onboarding",
+    "name" : "doc-resources-microservice-onboarding",
+    "title" : "Microservice: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/requirements",
+    "name" : "doc-resources-microservice-requirements",
+    "title" : "Microservice: Requirement",
+    "description" : "Business behavior, quality targets, and access controls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/design",
+    "name" : "doc-resources-microservice-design",
+    "title" : "Microservice: API Design",
+    "description" : "Selected API contract and protocol settings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/validation",
+    "name" : "doc-resources-microservice-validation",
+    "title" : "Microservice: API Design Validation",
+    "description" : "Specification readiness and linting outcome.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/mock",
+    "name" : "doc-resources-microservice-mock",
+    "title" : "Microservice: Mock Service",
+    "description" : "Mock service identity and generation state.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/contract",
+    "name" : "doc-resources-microservice-contract",
+    "title" : "Microservice: Contract Testing & Approval",
+    "description" : "Architect and consumer contract approvals.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/development",
+    "name" : "doc-resources-microservice-development",
+    "title" : "Microservice: API Development",
+    "description" : "Framework, source control, infrastructure, and pipeline setup.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/testing",
+    "name" : "doc-resources-microservice-testing",
+    "title" : "Microservice: Test Cases",
+    "description" : "Generated test assets and execution readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/analysis",
+    "name" : "doc-resources-microservice-analysis",
+    "title" : "Microservice: Code Analysis",
+    "description" : "Static analysis target, run state, and findings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/review",
+    "name" : "doc-resources-microservice-review",
+    "title" : "Microservice: Code Review",
+    "description" : "Branching strategy and code review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/completion",
+    "name" : "doc-resources-microservice-completion",
+    "title" : "Microservice: Complete",
+    "description" : "Final delivery summary across the lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/view",
+    "name" : "doc-resources-microservice-view",
+    "title" : "Microservice: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/clone",
+    "name" : "doc-resources-microservice-clone",
+    "title" : "Microservice: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/version",
+    "name" : "doc-resources-microservice-version",
+    "title" : "Microservice: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/deployments",
+    "name" : "doc-resources-microservice-deployments",
+    "title" : "Microservice: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/editor",
+    "name" : "doc-resources-microservice-editor",
+    "title" : "Microservice: Code workspace",
+    "description" : "Inspect and edit resource source files in the code workspace supported by this resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/microservice/activity",
+    "name" : "doc-resources-microservice-activity",
+    "title" : "Microservice: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy",
+    "name" : "doc-resources-apigee-proxy",
+    "title" : "Apigee Proxy",
+    "description" : "Manage an Apigee proxy from API contract through proxy development, review, and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/onboarding",
+    "name" : "doc-resources-apigee-proxy-onboarding",
+    "title" : "Apigee Proxy: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/requirements",
+    "name" : "doc-resources-apigee-proxy-requirements",
+    "title" : "Apigee Proxy: Requirement",
+    "description" : "Business behavior, quality targets, and access controls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/design",
+    "name" : "doc-resources-apigee-proxy-design",
+    "title" : "Apigee Proxy: API Design",
+    "description" : "Selected API contract and protocol settings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/validation",
+    "name" : "doc-resources-apigee-proxy-validation",
+    "title" : "Apigee Proxy: API Design Validation",
+    "description" : "Specification readiness and linting outcome.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/mock",
+    "name" : "doc-resources-apigee-proxy-mock",
+    "title" : "Apigee Proxy: Mock Service",
+    "description" : "Mock service identity and generation state.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/contract",
+    "name" : "doc-resources-apigee-proxy-contract",
+    "title" : "Apigee Proxy: Contract Testing & Approval",
+    "description" : "Architect and consumer contract approvals.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/development",
+    "name" : "doc-resources-apigee-proxy-development",
+    "title" : "Apigee Proxy: Proxy Development",
+    "description" : "Proxy bundle, policies, targets, source control, and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/testing",
+    "name" : "doc-resources-apigee-proxy-testing",
+    "title" : "Apigee Proxy: Test Cases",
+    "description" : "Generated test assets and execution readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/analysis",
+    "name" : "doc-resources-apigee-proxy-analysis",
+    "title" : "Apigee Proxy: Code Analysis",
+    "description" : "Static analysis target, run state, and findings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/review",
+    "name" : "doc-resources-apigee-proxy-review",
+    "title" : "Apigee Proxy: Code Review",
+    "description" : "Branching strategy and code review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/completion",
+    "name" : "doc-resources-apigee-proxy-completion",
+    "title" : "Apigee Proxy: Complete",
+    "description" : "Final delivery summary across the lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/view",
+    "name" : "doc-resources-apigee-proxy-view",
+    "title" : "Apigee Proxy: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/clone",
+    "name" : "doc-resources-apigee-proxy-clone",
+    "title" : "Apigee Proxy: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/version",
+    "name" : "doc-resources-apigee-proxy-version",
+    "title" : "Apigee Proxy: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/deployments",
+    "name" : "doc-resources-apigee-proxy-deployments",
+    "title" : "Apigee Proxy: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/editor",
+    "name" : "doc-resources-apigee-proxy-editor",
+    "title" : "Apigee Proxy: Code workspace",
+    "description" : "Inspect and edit resource source files in the code workspace supported by this resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-proxy/activity",
+    "name" : "doc-resources-apigee-proxy-activity",
+    "title" : "Apigee Proxy: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow",
+    "name" : "doc-resources-apigee-shared-flow",
+    "title" : "Apigee Shared Flow",
+    "description" : "Build reusable Apigee policies through a focused shared-flow development and review workflow.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/onboarding",
+    "name" : "doc-resources-apigee-shared-flow-onboarding",
+    "title" : "Apigee Shared Flow: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/development",
+    "name" : "doc-resources-apigee-shared-flow-development",
+    "title" : "Apigee Shared Flow: Shared Flow Development",
+    "description" : "Reusable policies, Apigee runtime, source control, and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/review",
+    "name" : "doc-resources-apigee-shared-flow-review",
+    "title" : "Apigee Shared Flow: Code Review",
+    "description" : "Branching strategy and shared flow review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/completion",
+    "name" : "doc-resources-apigee-shared-flow-completion",
+    "title" : "Apigee Shared Flow: Complete",
+    "description" : "Final delivery summary for the shared flow lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/view",
+    "name" : "doc-resources-apigee-shared-flow-view",
+    "title" : "Apigee Shared Flow: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/clone",
+    "name" : "doc-resources-apigee-shared-flow-clone",
+    "title" : "Apigee Shared Flow: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/version",
+    "name" : "doc-resources-apigee-shared-flow-version",
+    "title" : "Apigee Shared Flow: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/deployments",
+    "name" : "doc-resources-apigee-shared-flow-deployments",
+    "title" : "Apigee Shared Flow: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/editor",
+    "name" : "doc-resources-apigee-shared-flow-editor",
+    "title" : "Apigee Shared Flow: Code workspace",
+    "description" : "Inspect and edit resource source files in the code workspace supported by this resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-shared-flow/activity",
+    "name" : "doc-resources-apigee-shared-flow-activity",
+    "title" : "Apigee Shared Flow: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service",
+    "name" : "doc-resources-kong-gateway-service",
+    "title" : "Kong Gateway Service",
+    "description" : "Design and manage Kong gateway services, routes, and plugins in the context of an application lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/onboarding",
+    "name" : "doc-resources-kong-gateway-service-onboarding",
+    "title" : "Kong Gateway Service: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/requirements",
+    "name" : "doc-resources-kong-gateway-service-requirements",
+    "title" : "Kong Gateway Service: Requirement",
+    "description" : "Business behavior, quality targets, and access controls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/design",
+    "name" : "doc-resources-kong-gateway-service-design",
+    "title" : "Kong Gateway Service: API Design",
+    "description" : "Selected API contract and protocol settings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/validation",
+    "name" : "doc-resources-kong-gateway-service-validation",
+    "title" : "Kong Gateway Service: API Design Validation",
+    "description" : "Specification readiness and linting outcome.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/mock",
+    "name" : "doc-resources-kong-gateway-service-mock",
+    "title" : "Kong Gateway Service: Mock Service",
+    "description" : "Mock service identity and generation state.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/contract",
+    "name" : "doc-resources-kong-gateway-service-contract",
+    "title" : "Kong Gateway Service: Contract Testing & Approval",
+    "description" : "Architect and consumer contract approvals.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/development",
+    "name" : "doc-resources-kong-gateway-service-development",
+    "title" : "Kong Gateway Service: Gateway Development",
+    "description" : "Kong services, routes, plugins, source control, and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/testing",
+    "name" : "doc-resources-kong-gateway-service-testing",
+    "title" : "Kong Gateway Service: Test Cases",
+    "description" : "Generated test assets and execution readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/analysis",
+    "name" : "doc-resources-kong-gateway-service-analysis",
+    "title" : "Kong Gateway Service: Code Analysis",
+    "description" : "Static analysis target, run state, and findings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/review",
+    "name" : "doc-resources-kong-gateway-service-review",
+    "title" : "Kong Gateway Service: Code Review",
+    "description" : "Branching strategy and code review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/completion",
+    "name" : "doc-resources-kong-gateway-service-completion",
+    "title" : "Kong Gateway Service: Complete",
+    "description" : "Final delivery summary across the lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/view",
+    "name" : "doc-resources-kong-gateway-service-view",
+    "title" : "Kong Gateway Service: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/clone",
+    "name" : "doc-resources-kong-gateway-service-clone",
+    "title" : "Kong Gateway Service: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/version",
+    "name" : "doc-resources-kong-gateway-service-version",
+    "title" : "Kong Gateway Service: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/deployments",
+    "name" : "doc-resources-kong-gateway-service-deployments",
+    "title" : "Kong Gateway Service: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/editor",
+    "name" : "doc-resources-kong-gateway-service-editor",
+    "title" : "Kong Gateway Service: Code workspace",
+    "description" : "Inspect and edit resource source files in the code workspace supported by this resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-service/activity",
+    "name" : "doc-resources-kong-gateway-service-activity",
+    "title" : "Kong Gateway Service: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy",
+    "name" : "doc-resources-forgesphere-proxy",
+    "title" : "ForgeSphere Gateway API",
+    "description" : "Develop ForgeSphere gateway APIs with contract, policy, source-control, and delivery context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/onboarding",
+    "name" : "doc-resources-forgesphere-proxy-onboarding",
+    "title" : "ForgeSphere Gateway API: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/requirements",
+    "name" : "doc-resources-forgesphere-proxy-requirements",
+    "title" : "ForgeSphere Gateway API: Requirement",
+    "description" : "Business behavior, quality targets, and access controls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/design",
+    "name" : "doc-resources-forgesphere-proxy-design",
+    "title" : "ForgeSphere Gateway API: API Design",
+    "description" : "Selected API contract and protocol settings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/validation",
+    "name" : "doc-resources-forgesphere-proxy-validation",
+    "title" : "ForgeSphere Gateway API: API Design Validation",
+    "description" : "Specification readiness and linting outcome.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/mock",
+    "name" : "doc-resources-forgesphere-proxy-mock",
+    "title" : "ForgeSphere Gateway API: Mock Service",
+    "description" : "Mock service identity and generation state.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/contract",
+    "name" : "doc-resources-forgesphere-proxy-contract",
+    "title" : "ForgeSphere Gateway API: Contract Testing & Approval",
+    "description" : "Architect and consumer contract approvals.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/development",
+    "name" : "doc-resources-forgesphere-proxy-development",
+    "title" : "ForgeSphere Gateway API: Gateway Development",
+    "description" : "Gateway manifests, policies, source control, and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/testing",
+    "name" : "doc-resources-forgesphere-proxy-testing",
+    "title" : "ForgeSphere Gateway API: Test Cases",
+    "description" : "Generated test assets and execution readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/analysis",
+    "name" : "doc-resources-forgesphere-proxy-analysis",
+    "title" : "ForgeSphere Gateway API: Code Analysis",
+    "description" : "Static analysis target, run state, and findings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/review",
+    "name" : "doc-resources-forgesphere-proxy-review",
+    "title" : "ForgeSphere Gateway API: Code Review",
+    "description" : "Branching strategy and code review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/completion",
+    "name" : "doc-resources-forgesphere-proxy-completion",
+    "title" : "ForgeSphere Gateway API: Complete",
+    "description" : "Final delivery summary across the lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/view",
+    "name" : "doc-resources-forgesphere-proxy-view",
+    "title" : "ForgeSphere Gateway API: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/clone",
+    "name" : "doc-resources-forgesphere-proxy-clone",
+    "title" : "ForgeSphere Gateway API: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/version",
+    "name" : "doc-resources-forgesphere-proxy-version",
+    "title" : "ForgeSphere Gateway API: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/deployments",
+    "name" : "doc-resources-forgesphere-proxy-deployments",
+    "title" : "ForgeSphere Gateway API: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-proxy/activity",
+    "name" : "doc-resources-forgesphere-proxy-activity",
+    "title" : "ForgeSphere Gateway API: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function",
+    "name" : "doc-resources-forgesphere-function",
+    "title" : "ForgeSphere Function",
+    "description" : "Develop reusable ForgeSphere handlers through a focused function lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/onboarding",
+    "name" : "doc-resources-forgesphere-function-onboarding",
+    "title" : "ForgeSphere Function: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/development",
+    "name" : "doc-resources-forgesphere-function-development",
+    "title" : "ForgeSphere Function: Function Development",
+    "description" : "Reusable handlers, ForgeSphere runtime, source control, and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/review",
+    "name" : "doc-resources-forgesphere-function-review",
+    "title" : "ForgeSphere Function: Code Review",
+    "description" : "Branching strategy and function review readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/completion",
+    "name" : "doc-resources-forgesphere-function-completion",
+    "title" : "ForgeSphere Function: Complete",
+    "description" : "Final delivery summary for the function lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/view",
+    "name" : "doc-resources-forgesphere-function-view",
+    "title" : "ForgeSphere Function: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/clone",
+    "name" : "doc-resources-forgesphere-function-clone",
+    "title" : "ForgeSphere Function: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/version",
+    "name" : "doc-resources-forgesphere-function-version",
+    "title" : "ForgeSphere Function: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/deployments",
+    "name" : "doc-resources-forgesphere-function-deployments",
+    "title" : "ForgeSphere Function: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-function/activity",
+    "name" : "doc-resources-forgesphere-function-activity",
+    "title" : "ForgeSphere Function: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/apigee-config",
+    "name" : "doc-resources-apigee-config",
+    "title" : "Apigee configuration",
+    "description" : "Review and manage the Apigee configuration resources available to your application context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/kong-gateway-builder",
+    "name" : "doc-resources-kong-gateway-builder",
+    "title" : "Kong gateway builder",
+    "description" : "Inspect and configure gateway resources in the Kong builder.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/forgesphere-config",
+    "name" : "doc-resources-forgesphere-config",
+    "title" : "ForgeSphere configuration",
+    "description" : "Inspect and manage configuration resources for the ForgeSphere gateway.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp",
+    "name" : "doc-resources-mcp",
+    "title" : "MCP Server",
+    "description" : "Create and manage MCP servers from API contracts or their own MCP definition, configure their tools and runtime behavior, and review the evidence needed for delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/onboarding",
+    "name" : "doc-resources-mcp-onboarding",
+    "title" : "MCP Server: Onboarding",
+    "description" : "Application context, consumers, and connector readiness.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/requirements",
+    "name" : "doc-resources-mcp-requirements",
+    "title" : "MCP Server: MCP Behavior & Access",
+    "description" : "Tool behavior, quality targets, and access controls.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/design",
+    "name" : "doc-resources-mcp-design",
+    "title" : "MCP Server: MCP Specification Designer",
+    "description" : "Selected source contract and protocol settings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/validation",
+    "name" : "doc-resources-mcp-validation",
+    "title" : "MCP Server: MCP Design Validation",
+    "description" : "Contract readiness and linting outcome.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/mock",
+    "name" : "doc-resources-mcp-mock",
+    "title" : "MCP Server: Mock Service",
+    "description" : "Mock provider identity and generation state.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/contract",
+    "name" : "doc-resources-mcp-contract",
+    "title" : "MCP Server: Contract Testing & Approval",
+    "description" : "Architect and consumer contract approvals.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/development",
+    "name" : "doc-resources-mcp-development",
+    "title" : "MCP Server: Generation & Deployment",
+    "description" : "Generate the MCP bundle or generate/push it and follow the development deployment pipeline.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/testing",
+    "name" : "doc-resources-mcp-testing",
+    "title" : "MCP Server: Testing",
+    "description" : "MCP readiness, generated executable tests, execution results, and test coverage.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/analysis",
+    "name" : "doc-resources-mcp-analysis",
+    "title" : "MCP Server: Code Analysis",
+    "description" : "Static analysis target, run state, and findings.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/review",
+    "name" : "doc-resources-mcp-review",
+    "title" : "MCP Server: Code Review & Release",
+    "description" : "Raise and review the release pull request, then follow the release pipeline.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/completion",
+    "name" : "doc-resources-mcp-completion",
+    "title" : "MCP Server: Complete",
+    "description" : "Final lifecycle summary; connect, register consumers, and publish from MCP Catalog actions.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/view",
+    "name" : "doc-resources-mcp-view",
+    "title" : "MCP Server: Resource details",
+    "description" : "Inspect the saved resource context and lifecycle information before choosing your next action.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/clone",
+    "name" : "doc-resources-mcp-clone",
+    "title" : "MCP Server: Clone a resource",
+    "description" : "Create a separate resource using an existing resource as the starting point.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/version",
+    "name" : "doc-resources-mcp-version",
+    "title" : "MCP Server: Create a version",
+    "description" : "Start a versioning operation from an existing resource while retaining its source relationship.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/deployments",
+    "name" : "doc-resources-mcp-deployments",
+    "title" : "MCP Server: Deployment history",
+    "description" : "Inspect deployment records and event details to understand what was delivered and where.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/editor",
+    "name" : "doc-resources-mcp-editor",
+    "title" : "MCP Server: Code workspace",
+    "description" : "Inspect and edit resource source files in the code workspace supported by this resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/activity",
+    "name" : "doc-resources-mcp-activity",
+    "title" : "MCP Server: Resource activity",
+    "description" : "Inspect resource activity to trace the work performed on an existing resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/connect",
+    "name" : "doc-resources-mcp-connect",
+    "title" : "MCP: connect an agent",
+    "description" : "Connect an agent to an MCP server built in ForgeSphere: through MCP Access with a key of its own or by signing in, or, in development only, directly.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/credentials",
+    "name" : "doc-resources-mcp-credentials",
+    "title" : "MCP: credentials",
+    "description" : "A server’s Credentials page, per environment: the access keys clients use, the runtime identity the deployed server uses, the credential for the API it calls, and the microservice credentials it signs in with.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services",
+    "name" : "doc-resources-mcp-services",
+    "title" : "MCP Services",
+    "description" : "Services lists the MCP servers that agents reach through MCP Access: servers built in ForgeSphere once they are deployed, and third-party servers once they are approved. Every call is checked before it reaches a server.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services/server",
+    "name" : "doc-resources-mcp-services-server",
+    "title" : "MCP Services: one server",
+    "description" : "A server’s page shows everything about one MCP server in one environment: where it runs, who may use it, the agents connected to it, what its tools do and every call it received.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services/connect",
+    "name" : "doc-resources-mcp-services-connect",
+    "title" : "MCP Services: connect an agent to a server",
+    "description" : "Connect an agent to one server in one environment: choose the agent, get its key or let it sign in, and paste the setup it needs.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services/roles",
+    "name" : "doc-resources-mcp-services-roles",
+    "title" : "MCP Services: roles and tools",
+    "description" : "Roles and tools shows what each MCP role, and each person with access of their own, may call on a server: the same decision a real call gets.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services/activity",
+    "name" : "doc-resources-mcp-services-activity",
+    "title" : "MCP Services: server activity",
+    "description" : "Activity lists every call to one server: who made it, through which agent, and how it ended.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services/cost",
+    "name" : "doc-resources-mcp-services-cost",
+    "title" : "MCP Services: estimated cost of a server",
+    "description" : "What calls to one server cost, as an estimate, and the unit costs the estimate is made from.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-services/security",
+    "name" : "doc-resources-mcp-services-security",
+    "title" : "MCP Services: server security posture",
+    "description" : "Which protections are on for one server, which are off or only partly on, and where to switch each on.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-dashboard",
+    "name" : "doc-resources-mcp-dashboard",
+    "title" : "MCP Dashboard",
+    "description" : "The Dashboard shows how MCP servers are being used: volume, outcomes, latency, and who is behind it, for every server you can read.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-dashboard?view=my-calls",
+    "name" : "doc-resources-mcp-dashboard-view-my-calls",
+    "title" : "MCP Dashboard: My calls",
+    "description" : "Your own calls to MCP servers, made yourself or through your agents, whatever your role: per agent, and one by one.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-my-calls",
+    "name" : "doc-resources-mcp-my-calls",
+    "title" : "My calls",
+    "description" : "Your own calls to MCP servers, made yourself or through your agents, whatever your role: per agent, and one by one.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-dashboard/cost",
+    "name" : "doc-resources-mcp-dashboard-cost",
+    "title" : "MCP estimated cost",
+    "description" : "What calls to MCP servers cost, as an estimate: by server, person, day or tool, for the servers you can read.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-workspaces",
+    "name" : "doc-resources-mcp-workspaces",
+    "title" : "MCP workspaces",
+    "description" : "A workspace is your team’s repositories offered as one MCP server, made on demand. Agents read them and, as far as you allow, change files, commit and push.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-gallery",
+    "name" : "doc-resources-mcp-gallery",
+    "title" : "MCP Gallery",
+    "description" : "The Gallery lists every MCP server you can add: ready-made ones for services your organization already uses, and public third-party servers.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-gallery?show=public",
+    "name" : "doc-resources-mcp-gallery-show-public",
+    "title" : "MCP Gallery: public servers",
+    "description" : "The public servers of the Gallery: third-party MCP servers from the MCP Registry, beside the entries your organization registers itself.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-catalog",
+    "name" : "doc-resources-mcp-catalog",
+    "title" : "MCP catalog",
+    "description" : "The catalog of third-party MCP servers is now the Gallery’s list of public servers. Its old address opens that list.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-gallery/card",
+    "name" : "doc-resources-mcp-gallery-card",
+    "title" : "MCP Gallery: a card",
+    "description" : "A card is one ready-made server: who runs it, its tools, the credential it needs, and the steps to use it through MCP Access or to put its tools into a server you build.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-install",
+    "name" : "doc-resources-mcp-install",
+    "title" : "Connect an agent",
+    "description" : "Add to your agent gives the exact lines for Claude Code, Codex, Cursor, VS Code, Windsurf or another agent, for any server you can use: by signing in from the agent, or with a key where it cannot sign in.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config",
+    "name" : "doc-resources-mcp-config",
+    "title" : "MCP Config",
+    "description" : "Config explains how agents reach MCP servers and what they are let in with, and opens the pages for your own agents and accounts, your organization and, for platform administrators, every organization.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/controls",
+    "name" : "doc-resources-mcp-config-controls",
+    "title" : "MCP Config: Controls",
+    "description" : "Stop or cap access at once, whatever was granted, and offboard people who left. Each change needs a reason and is recorded.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/security",
+    "name" : "doc-resources-mcp-config-security",
+    "title" : "MCP Config: Security posture",
+    "description" : "Which protections are on for the organization and for each server, which are off or only partly on, and where to switch each on.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/alerts",
+    "name" : "doc-resources-mcp-config-alerts",
+    "title" : "MCP Config: Alerts",
+    "description" : "Whether MCP Access raises alerts on unusual calls, where it sends them, its rules, and the latest alerts of your organization.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/quarantine",
+    "name" : "doc-resources-mcp-config-quarantine",
+    "title" : "MCP Config: Quarantine",
+    "description" : "Masked copies of requests and answers the checks stopped, kept for 30 days.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/changes",
+    "name" : "doc-resources-mcp-config-changes",
+    "title" : "MCP Config: Changes",
+    "description" : "Every change made in MCP Access, newest first: who made it, from where, and the record before and after.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/sign-in",
+    "name" : "doc-resources-mcp-config-sign-in",
+    "title" : "MCP Config: Sign-in from agents",
+    "description" : "Which agents may sign in from a browser, with no key, and what was changed. People still sign in themselves and allow each agent.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/agents",
+    "name" : "doc-resources-mcp-config-agents",
+    "title" : "MCP Config: Agents of the organization",
+    "description" : "Agents that act as themselves, with no person signed in, such as a scheduled job. Each proves who it is with its own key, for the servers named, within the limits set here.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/company-sign-in",
+    "name" : "doc-resources-mcp-config-company-sign-in",
+    "title" : "MCP Config: Company sign-in providers",
+    "description" : "Your company’s own sign-in, which says who your people are, and the places your agents run. MCP sign-in takes their word and nobody else’s.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/role-mappings",
+    "name" : "doc-resources-mcp-config-role-mappings",
+    "title" : "MCP Config: Roles from company groups",
+    "description" : "Which MCP roles people get for the groups your company sign-in puts them in. Somebody who leaves a group loses its roles too.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/people",
+    "name" : "doc-resources-mcp-config-people",
+    "title" : "MCP Config: People who signed in",
+    "description" : "Who signed in from an agent, what they have open, and a way to stop it, for example when somebody leaves.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/customer-sign-in",
+    "name" : "doc-resources-mcp-config-customer-sign-in",
+    "title" : "MCP Config: Customer sign-in organizations",
+    "description" : "Customers whose people sign in with their company login and need no ForgeSphere account.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/unassigned",
+    "name" : "doc-resources-mcp-config-unassigned",
+    "title" : "MCP Config: Records with no organization",
+    "description" : "Servers, third-party servers and client applications made before MCP Access kept organizations. Each is refused wherever it is used until it is given the organization it belongs to.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/virtual-servers",
+    "name" : "doc-resources-mcp-config-virtual-servers",
+    "title" : "MCP Config: Virtual servers",
+    "description" : "One address that offers tools of several MCP servers: tools you choose, or those of every server of the organization. It gives nobody access: each person sees only the tools they already have.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/virtual-servers/connect",
+    "name" : "doc-resources-mcp-config-virtual-servers-connect",
+    "title" : "MCP Config: connect an agent to a virtual server",
+    "description" : "Connect an agent to one virtual server. The key is good at that address only.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/consents",
+    "name" : "doc-resources-mcp-config-consents",
+    "title" : "MCP Config: Agents you allowed",
+    "description" : "The agents you signed in from a browser, the MCP servers each may reach for you, and what it may use on each. Withdraw any of it here.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/accounts",
+    "name" : "doc-resources-mcp-config-accounts",
+    "title" : "MCP Config: Your third-party accounts",
+    "description" : "Third-party servers where your calls use your own account. Connect one here, or disconnect it at any time.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp-config/link-account",
+    "name" : "doc-resources-mcp-config-link-account",
+    "title" : "MCP Config: Connect your ForgeSphere account",
+    "description" : "Needed once, before an agent can sign in for you. Your agents then use MCP servers with the access you have in ForgeSphere, and nothing more.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/mcp-calls",
+    "name" : "doc-management-approvals-mcp-calls",
+    "title" : "MCP call approvals",
+    "description" : "Calls to destructive or high-risk tools wait here for a decision before they run. Open one to see exactly what it would do.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/mcp-calls/call",
+    "name" : "doc-management-approvals-mcp-calls-call",
+    "title" : "MCP call approval",
+    "description" : "One held call: who sent it, through which agent, to which tool, with what arguments, and its decision.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/mcp-access",
+    "name" : "doc-management-approvals-mcp-access",
+    "title" : "MCP access requests",
+    "description" : "Requests for access to an MCP server, or some of its tools, each with its reason. Approve, give less, or decline; every decision is recorded under your name.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/third-party-mcp",
+    "name" : "doc-management-approvals-third-party-mcp",
+    "title" : "Third-party MCP server approvals",
+    "description" : "Third-party MCP servers sent for approval, and those already decided. Each is reviewed before any agent can reach it through MCP Access.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/third-party-mcp/server",
+    "name" : "doc-management-approvals-third-party-mcp-server",
+    "title" : "Review a third-party MCP server",
+    "description" : "One third-party server as it was sent: its address, what is sent with every call, who runs it, its data sensitivity, the credential it needs, and its history.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration",
+    "name" : "doc-migration",
+    "title" : "Migration overview",
+    "description" : "Bring existing assets into ForgeSphere with source discovery, assessment, ownership mapping, and traceable migration progress.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/microservice",
+    "name" : "doc-migration-microservice",
+    "title" : "Microservice migration",
+    "description" : "Move from repository discovery to a registered, application-owned microservice through five guided phases.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/microservice/discovery",
+    "name" : "doc-migration-microservice-discovery",
+    "title" : "Microservice migration: Discovery",
+    "description" : "Discover candidate services from a connected source repository.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/microservice/assessment",
+    "name" : "doc-migration-microservice-assessment",
+    "title" : "Microservice migration: Assessment",
+    "description" : "Assess selected services against the available enterprise and compliance checks.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/microservice/enhance",
+    "name" : "doc-migration-microservice-enhance",
+    "title" : "Microservice migration: Enhancements / Modifications",
+    "description" : "Review and apply the changes selected after assessment.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/microservice/ide",
+    "name" : "doc-migration-microservice-ide",
+    "title" : "Microservice migration: ForgeSphere IDE",
+    "description" : "Inspect the migration source and resulting changes in the code workspace.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/microservice/deploy",
+    "name" : "doc-migration-microservice-deploy",
+    "title" : "Microservice migration: Migrate",
+    "description" : "Register selected microservices under the intended ForgeSphere application and monitor migration jobs.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy",
+    "name" : "doc-migration-proxy",
+    "title" : "Apigee proxy migration",
+    "description" : "Discover Apigee runtime resources, map their ownership, validate delivery, and monitor migration into ForgeSphere.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy?stage=source",
+    "name" : "doc-migration-proxy-stage-source",
+    "title" : "Apigee proxy migration: Source",
+    "description" : "Select the source profile, organization, environment, and resource types. Run discovery and inspect its result before selecting resources.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy?stage=proxies",
+    "name" : "doc-migration-proxy-stage-proxies",
+    "title" : "Apigee proxy migration: Resources",
+    "description" : "Search the discovered inventory and select the resources you intend to migrate. Review dependencies and resource types in the returned groups before proceeding.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy?stage=destination",
+    "name" : "doc-migration-proxy-stage-destination",
+    "title" : "Apigee proxy migration: Ownership",
+    "description" : "Map the selected resources to the intended application ownership. Confirm the organizational context so the migrated resources appear under the correct application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy?stage=connector",
+    "name" : "doc-migration-proxy-stage-connector",
+    "title" : "Apigee proxy migration: Delivery",
+    "description" : "Review the delivery connector and run the available validation. If the selected resources change, revisit delivery validation before submitting.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy?stage=review",
+    "name" : "doc-migration-proxy-stage-review",
+    "title" : "Apigee proxy migration: Review",
+    "description" : "Review the selected source, resources, ownership, and delivery context. Submit only when the displayed plan matches the intended migration.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/proxy?stage=progress",
+    "name" : "doc-migration-proxy-stage-progress",
+    "title" : "Apigee proxy migration: Progress and history",
+    "description" : "Monitor progress and inspect terminal results. Use the history view to investigate prior activity. If a live update is interrupted, check the existing job before starting another migration.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/kong-konnect",
+    "name" : "doc-migration-kong-konnect",
+    "title" : "Kong Konnect migration",
+    "description" : "Discover Kong services in a selected environment, map their ownership, prepare bundles, and review delivery before promotion.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/kong-konnect/session",
+    "name" : "doc-migration-kong-konnect-session",
+    "title" : "Kong migration session",
+    "description" : "Continue a saved Kong Konnect migration session at its selected stage.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/kong",
+    "name" : "doc-migration-kong",
+    "title" : "Kong migration entry",
+    "description" : "Open the Kong Konnect migration workbench for the supported Kong migration workflow.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/mcp",
+    "name" : "doc-migration-mcp",
+    "title" : "MCP migration availability",
+    "description" : "The dedicated MCP migration entry is currently marked Soon in the application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migration/shared-flow",
+    "name" : "doc-migration-shared-flow",
+    "title" : "Shared Flow migration availability",
+    "description" : "The dedicated Shared Flow migration entry is currently marked Soon in the application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/migrated-microservices/resource",
+    "name" : "doc-migrated-microservices-resource",
+    "title" : "Migrated microservice details",
+    "description" : "Inspect a microservice that has been registered through migration.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/development-templates",
+    "name" : "doc-management-development-templates",
+    "title" : "Development templates",
+    "description" : "Development templates are published, versioned starting points for new resources of one application: a microservice, an Apigee proxy, a Kong service or an MCP server. Each holds an API specification or server source and the development settings a new resource starts with.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/development-templates/new",
+    "name" : "doc-management-development-templates-new",
+    "title" : "Development templates: create a template",
+    "description" : "Create a template as a draft, preview it, and publish its first version.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/development-templates/template",
+    "name" : "doc-management-development-templates-template",
+    "title" : "Development templates: a template and its versions",
+    "description" : "A template’s page shows one version at a time: its description, its API reference or MCP tools, and its rules, with the resources using it.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/development-templates/template/edit",
+    "name" : "doc-management-development-templates-template-edit",
+    "title" : "Development templates: edit a draft",
+    "description" : "Change a template’s draft, preview it and publish it as the next version.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/workflows",
+    "name" : "doc-management-workflows",
+    "title" : "Application workflows",
+    "description" : "Manage reusable lifecycle templates and assign the appropriate workflow to an application and resource type.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/workflows/new",
+    "name" : "doc-management-workflows-new",
+    "title" : "Create a workflow template",
+    "description" : "Define a named lifecycle template with the resource-specific stages and requirements supported by the workflow catalog.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/workflows/template",
+    "name" : "doc-management-workflows-template",
+    "title" : "Workflow template details",
+    "description" : "Inspect a shared workflow template, its lifecycle stages, versions, and application use before changing an assignment.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/workflows/template/edit",
+    "name" : "doc-management-workflows-template-edit",
+    "title" : "Version a workflow template",
+    "description" : "Create a new version of an existing shared workflow template rather than silently replacing its history.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/audit-logs",
+    "name" : "doc-management-audit-logs",
+    "title" : "Audit logs",
+    "description" : "Search operational audit messages and inspect the available event evidence for an investigation.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals",
+    "name" : "doc-management-approvals",
+    "title" : "Approvals",
+    "description" : "Use the approvals hub to separate contract decisions from source-code merge-request reviews.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/contracts",
+    "name" : "doc-management-approvals-contracts",
+    "title" : "Contract review inbox",
+    "description" : "Find contract review requests by resource, reviewer, request ID, status, and assignment.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/request",
+    "name" : "doc-management-approvals-request",
+    "title" : "Contract approval details",
+    "description" : "Review an individual contract approval request and the evidence provided for a decision.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests",
+    "name" : "doc-management-approvals-merge-requests",
+    "title" : "Merge request inbox",
+    "description" : "Review implementation changes across resources, including requests awaiting review, changes requested, approved work, and conflicts.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource/pulls",
+    "name" : "doc-management-approvals-merge-requests-resource-pulls",
+    "title" : "Resource pull requests",
+    "description" : "Choose the pull request associated with the implementation change you intend to review.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource",
+    "name" : "doc-management-approvals-merge-requests-resource",
+    "title" : "Code review: Review workspace",
+    "description" : "Review the complete change in the context of its resource and source-control request.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource/files",
+    "name" : "doc-management-approvals-merge-requests-resource-files",
+    "title" : "Code review: Files",
+    "description" : "Inspect changed files and the diff before adding review feedback.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource/commits",
+    "name" : "doc-management-approvals-merge-requests-resource-commits",
+    "title" : "Code review: Commits",
+    "description" : "Review the commits contributing to the selected request.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource/checks",
+    "name" : "doc-management-approvals-merge-requests-resource-checks",
+    "title" : "Code review: Checks",
+    "description" : "Inspect the checks associated with the selected implementation revision.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource/conversation",
+    "name" : "doc-management-approvals-merge-requests-resource-conversation",
+    "title" : "Code review: Conversation",
+    "description" : "Read reviewer discussion and outstanding feedback before making a decision.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/merge-requests/resource/timeline",
+    "name" : "doc-management-approvals-merge-requests-resource-timeline",
+    "title" : "Code review: Timeline",
+    "description" : "Trace the sequence of review events and decisions.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd",
+    "name" : "doc-management-cicd",
+    "title" : "CI/CD Automation",
+    "description" : "Build reusable, resource-specific delivery profiles from verified connectors and bind active profile versions to applications.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles",
+    "name" : "doc-management-cicd-profiles",
+    "title" : "Delivery profiles",
+    "description" : "Find reusable delivery profiles and open the profile wizard to inspect or complete their configuration.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/new",
+    "name" : "doc-management-cicd-profiles-new",
+    "title" : "Create a delivery profile",
+    "description" : "Create a reusable delivery profile and configure source control, deployment, environments, database, tools, and branching.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide",
+    "name" : "doc-management-cicd-profiles-guide",
+    "title" : "Edit a delivery profile",
+    "description" : "Resume a saved profile and inspect the configuration for each resource type before changing application delivery behavior.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/profile",
+    "name" : "doc-management-cicd-profiles-guide-profile",
+    "title" : "Delivery profile: Profile",
+    "description" : "Establish the identity and purpose of a reusable delivery profile.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/source-control",
+    "name" : "doc-management-cicd-profiles-guide-source-control",
+    "title" : "Delivery profile: Source control",
+    "description" : "Select verified organization source-control connections for the profile’s resource types.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/deployment",
+    "name" : "doc-management-cicd-profiles-guide-deployment",
+    "title" : "Delivery profile: Deployment",
+    "description" : "Choose verified deployment-provider connections for the resources delivered by the profile.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/environments",
+    "name" : "doc-management-cicd-profiles-guide-environments",
+    "title" : "Delivery profile: Environments",
+    "description" : "Review environment details and map each environment to its delivery context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/database",
+    "name" : "doc-management-cicd-profiles-guide-database",
+    "title" : "Delivery profile: Database",
+    "description" : "Select the database kind and saved connection used by each environment.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/tools",
+    "name" : "doc-management-cicd-profiles-guide-tools",
+    "title" : "Delivery profile: Tools",
+    "description" : "Configure verified security and artifact connections used by the delivery pipeline.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/branching",
+    "name" : "doc-management-cicd-profiles-guide-branching",
+    "title" : "Delivery profile: Branching",
+    "description" : "Review the branching configuration used by the profile’s source-control and delivery workflow.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/profiles/guide/complete",
+    "name" : "doc-management-cicd-profiles-guide-complete",
+    "title" : "Delivery profile: Complete",
+    "description" : "Review the completed delivery profile before using an active version in an application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/applications",
+    "name" : "doc-management-cicd-applications",
+    "title" : "Apply profiles to applications",
+    "description" : "Associate an application with the intended delivery profile and active version, and review changes before updating an existing binding.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/code-reviewers",
+    "name" : "doc-management-cicd-code-reviewers",
+    "title" : "Application code reviewers",
+    "description" : "Identify applications that need reviewer assignments and open their membership details.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/code-reviewers/application",
+    "name" : "doc-management-cicd-code-reviewers-application",
+    "title" : "Manage application reviewers",
+    "description" : "Choose code reviewers from members who have access to the application.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/cicd/audit",
+    "name" : "doc-management-cicd-audit",
+    "title" : "CI/CD audit trail",
+    "description" : "Review delivery-configuration activity by action, person, and recorded identifier.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors",
+    "name" : "doc-management-connectors",
+    "title" : "Connectors",
+    "description" : "Create, verify, and inspect organization connections before selecting them in delivery profiles.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=scm",
+    "name" : "doc-management-connectors-kind-scm",
+    "title" : "Source control connectors",
+    "description" : "Repository provider connections used by source generation and delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=cloud",
+    "name" : "doc-management-connectors-kind-cloud",
+    "title" : "Cloud connectors",
+    "description" : "Cloud-provider connections used by the deployment configuration.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=clusters",
+    "name" : "doc-management-connectors-kind-clusters",
+    "title" : "Clusters connectors",
+    "description" : "Kubernetes and OpenShift connections, including the cluster distribution and API access.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=gateway",
+    "name" : "doc-management-connectors-kind-gateway",
+    "title" : "Gateway connectors",
+    "description" : "Gateway provider connections used by gateway resource delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=security",
+    "name" : "doc-management-connectors-kind-security",
+    "title" : "Security connectors",
+    "description" : "Security-tool connections available to delivery profiles.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=artifacts",
+    "name" : "doc-management-connectors-kind-artifacts",
+    "title" : "Artifacts connectors",
+    "description" : "Artifact-tool connections used to store or manage delivery output.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=database",
+    "name" : "doc-management-connectors-kind-database",
+    "title" : "Database connectors",
+    "description" : "Saved database connections that delivery profiles map to environments.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=storage",
+    "name" : "doc-management-connectors-kind-storage",
+    "title" : "Storage connectors",
+    "description" : "Object-storage connections, including cloud-native and S3-compatible providers.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors?kind=secret-manager",
+    "name" : "doc-management-connectors-kind-secret-manager",
+    "title" : "Secret manager connectors",
+    "description" : "The stores used to keep connector credentials and their usage relationships.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors/new",
+    "name" : "doc-management-connectors-new",
+    "title" : "Create a connector",
+    "description" : "Register a provider connection with the configuration and credentials required by its category.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors/new?kind=secret-manager",
+    "name" : "doc-management-connectors-new-kind-secret-manager",
+    "title" : "Create a secret manager",
+    "description" : "Configure the credential store that connectors will use, with the provider-specific connection details required by the form.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors/connection",
+    "name" : "doc-management-connectors-connection",
+    "title" : "Connector details",
+    "description" : "Inspect a saved connection’s verified identity, configuration, stored credential metadata, and provider access.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/connectors/connection/edit",
+    "name" : "doc-management-connectors-connection-edit",
+    "title" : "Edit a connector",
+    "description" : "Update a saved connection and verify the resulting provider access before relying on it for delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/deploy",
+    "name" : "doc-publish-deploy",
+    "title" : "API deployment",
+    "description" : "Choose a resource for delivery and review its deployment context before dispatching work to a runtime or pipeline.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/deploy/resource",
+    "name" : "doc-publish-deploy-resource",
+    "title" : "Deployment workspace",
+    "description" : "Follow the selected resource through Prepare, Dispatch, and Deploy, checking the evidence at each stage.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/deploy/history",
+    "name" : "doc-publish-deploy-history",
+    "title" : "Deployment history",
+    "description" : "Review earlier delivery attempts and use their execution evidence to investigate failures or verify a release.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/test",
+    "name" : "doc-publish-test",
+    "title" : "API test workspace",
+    "description" : "Select a resource and endpoint, configure a request, and inspect its response in the API request workbench.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/test/collection-run",
+    "name" : "doc-publish-test-collection-run",
+    "title" : "Collection runs",
+    "description" : "Run a selected collection of requests and inspect per-request outcomes in a controlled sequence.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/test/performance",
+    "name" : "doc-publish-test-performance",
+    "title" : "Load testing",
+    "description" : "Configure a performance test for the selected resource and inspect throughput, errors, and latency.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/test/history",
+    "name" : "doc-publish-test-history",
+    "title" : "Test execution history",
+    "description" : "Inspect recorded test runs and their details to understand what was tested and how it behaved.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/test/advanced",
+    "name" : "doc-publish-test-advanced",
+    "title" : "Advanced testing",
+    "description" : "Review the ForgeFuzz advanced-testing entry presented by the test workspace.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/governance",
+    "name" : "doc-publish-governance",
+    "title" : "Service governance",
+    "description" : "Inspect governance for the available microservice inventory using the integrated governance workspace and its service-bundle evidence.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/monitoring",
+    "name" : "doc-publish-monitoring",
+    "title" : "Gateway monitoring",
+    "description" : "Inspect traffic, reliability, and latency for connected gateways, with separate Apigee and Kong monitoring contexts.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/monitoring?resourceType=apigee-proxy",
+    "name" : "doc-publish-monitoring-resourceType-apigee-proxy",
+    "title" : "Apigee monitoring",
+    "description" : "Inspect live Apigee metrics and custom reports within a selected profile, organization, and environment.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/monitoring?resourceType=kong-gateway-service",
+    "name" : "doc-publish-monitoring-resourceType-kong-gateway-service",
+    "title" : "Kong monitoring",
+    "description" : "Inspect Kong service and route analytics for a selected profile and control plane.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/tracing",
+    "name" : "doc-publish-tracing",
+    "title" : "Request tracing",
+    "description" : "Investigate individual requests and captured execution traces in the implemented Kong tracing workspace.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/tracing/requests/request",
+    "name" : "doc-publish-tracing-requests-request",
+    "title" : "Request details",
+    "description" : "Inspect a recorded request and its available request/response data groups.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/tracing/sessions/session/traces/trace",
+    "name" : "doc-publish-tracing-sessions-session-traces-trace",
+    "title" : "Trace execution",
+    "description" : "Inspect a trace captured within a debug session and follow the span waterfall.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/library",
+    "name" : "doc-specs-library",
+    "title" : "Specification library",
+    "description" : "Discover reusable API contracts and manage their publication lifecycle.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/library/domains",
+    "name" : "doc-specs-library-domains",
+    "title" : "Specification domains",
+    "description" : "Organize contracts into business domains so teams can discover and reuse the right assets.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/library/review",
+    "name" : "doc-specs-library-review",
+    "title" : "Review specification submissions",
+    "description" : "Review proposed contract changes before publication.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/library/specification",
+    "name" : "doc-specs-library-specification",
+    "title" : "Specification details and versions",
+    "description" : "Inspect a contract, its revisions, and the resources that depend on it.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/library/specification/edit",
+    "name" : "doc-specs-library-specification-edit",
+    "title" : "Edit a library specification",
+    "description" : "Prepare contract changes for the library submission workflow.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/validation",
+    "name" : "doc-specs-validation",
+    "title" : "Validate specifications",
+    "description" : "Run contract checks and work through actionable findings before delivery.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/linting",
+    "name" : "doc-specs-linting",
+    "title" : "Linting",
+    "description" : "Linting shows the rules every design validation checks, how much each finding costs, and the score a run has to reach to pass.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/validation/rule-sets/new",
+    "name" : "doc-specs-validation-rule-sets-new",
+    "title" : "Create a validation rule set",
+    "description" : "Maintain reusable validation rules with explicit revision history.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/validation/rule-sets/rule-set/edit",
+    "name" : "doc-specs-validation-rule-sets-rule-set-edit",
+    "title" : "Edit a validation rule set",
+    "description" : "Maintain reusable validation rules with explicit revision history.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/validation/rule-sets/rule-set/revisions",
+    "name" : "doc-specs-validation-rule-sets-rule-set-revisions",
+    "title" : "Review validation rule set revision history",
+    "description" : "Maintain reusable validation rules with explicit revision history.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/modeling",
+    "name" : "doc-specs-modeling",
+    "title" : "Data model catalog",
+    "description" : "Create and discover reusable schemas for API contracts.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/modeling/new",
+    "name" : "doc-specs-modeling-new",
+    "title" : "Create a data model",
+    "description" : "Manage schema definitions, ownership metadata, and revision information.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/modeling/model",
+    "name" : "doc-specs-modeling-model",
+    "title" : "Data model details",
+    "description" : "Manage schema definitions, ownership metadata, and revision information.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/modeling/model/edit",
+    "name" : "doc-specs-modeling-model-edit",
+    "title" : "Edit a data model",
+    "description" : "Manage schema definitions, ownership metadata, and revision information.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/modeling/model/revisions",
+    "name" : "doc-specs-modeling-model-revisions",
+    "title" : "Data model revisions",
+    "description" : "Manage schema definitions, ownership metadata, and revision information.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/specs/modeling/model/use",
+    "name" : "doc-specs-modeling-model-use",
+    "title" : "Use a data model in a specification",
+    "description" : "Add a named component or map a model to an endpoint request or response, then review the resulting contract changes.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/config/scm",
+    "name" : "doc-config-scm",
+    "title" : "Source control configuration",
+    "description" : "Review source control configuration used by repository workflows.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/config/scm/add",
+    "name" : "doc-config-scm-add",
+    "title" : "Add source control configuration",
+    "description" : "Configure source control access for platform repository operations.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/config/kong",
+    "name" : "doc-config-kong",
+    "title" : "Kong configuration",
+    "description" : "Configure Kong connectivity for gateway workflows.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/config/apigee",
+    "name" : "doc-config-apigee",
+    "title" : "Apigee configuration",
+    "description" : "Configure Apigee connectivity for gateway workflows.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile",
+    "name" : "doc-profile",
+    "title" : "Account settings",
+    "description" : "Manage your account context and inspect product access from the shared profile menu.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile?tab=profile",
+    "name" : "doc-profile-tab-profile",
+    "title" : "Account: Profile",
+    "description" : "Review your identity and company information.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile?tab=products",
+    "name" : "doc-profile-tab-products",
+    "title" : "Account: Products",
+    "description" : "Inspect product subscriptions and license information.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile?tab=access",
+    "name" : "doc-profile-tab-access",
+    "title" : "Account: Access",
+    "description" : "Review assigned roles, projects, and applications.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile?tab=security",
+    "name" : "doc-profile-tab-security",
+    "title" : "Account: Security",
+    "description" : "Review sign-in information and the current session. Password and MFA settings are managed by the identity provider.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile?tab=notifications",
+    "name" : "doc-profile-tab-notifications",
+    "title" : "Account: Notifications",
+    "description" : "Review email and browser notification preferences. These controls currently keep local screen state rather than saving server-side preferences.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile/support",
+    "name" : "doc-profile-support",
+    "title" : "Help and support",
+    "description" : "Find the support resources available from your account.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/profile/support/ticket",
+    "name" : "doc-profile-support-ticket",
+    "title" : "Prepare a support ticket",
+    "description" : "Prepare a support request with product context and a description of the issue.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/workspace/select",
+    "name" : "doc-workspace-select",
+    "title" : "Choose a workspace",
+    "description" : "Select the business unit, project, and application that provide context for your work.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/public/contract-review/consumer",
+    "name" : "doc-public-contract-review-consumer",
+    "title" : "Consumer contract review",
+    "description" : "Respond to a consumer contract review through the secure link supplied with the request.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/ide",
+    "name" : "doc-ide",
+    "title" : "Code workspace",
+    "description" : "Find a resource and open its source editor in the correct repository context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/activity",
+    "name" : "doc-management-activity",
+    "title" : "Activity hub",
+    "description" : "Browse activity across resources and inspect an event in context.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/data-access",
+    "name" : "doc-management-data-access",
+    "title" : "Data access",
+    "description" : "Browse database connections and work with databases, collections, tables, and records according to your assigned role.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/data-access/connection",
+    "name" : "doc-management-data-access-connection",
+    "title" : "Data access: connection",
+    "description" : "Review databases available through a selected connection.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/data-access/database",
+    "name" : "doc-management-data-access-database",
+    "title" : "Data access: database",
+    "description" : "Browse collections or tables and check the database access mode.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/data-access/object",
+    "name" : "doc-management-data-access-object",
+    "title" : "Data access: collection or table",
+    "description" : "Inspect records, schema, and indexes, with write controls limited by your role.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/management/approvals/contracts/resource",
+    "name" : "doc-management-approvals-contracts-resource",
+    "title" : "Resource contract reviews",
+    "description" : "Review contract approval requests associated with one resource.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/publish/tracing/continuous/trace",
+    "name" : "doc-publish-tracing-continuous-trace",
+    "title" : "Continuous trace details",
+    "description" : "Inspect a trace captured by continuous tracing.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uri" : "atlas://docs/resources/mcp/distribute",
+    "name" : "doc-resources-mcp-distribute",
+    "title" : "MCP: distribution",
+    "description" : "Build a registry manifest from saved MCP settings and review package publishing.",
+    "mimeType" : "text/markdown"
+  } ],
+  "resourceTemplates" : [ {
+    "uriTemplate" : "atlas://topics/{id}",
+    "name" : "topic",
+    "title" : "A topic by id",
+    "description" : "A topic of this edition as Markdown; complete the id to see which topics it holds.",
+    "mimeType" : "text/markdown"
+  }, {
+    "uriTemplate" : "atlas://diagrams/{id}.png",
+    "name" : "diagram",
+    "title" : "A diagram by id",
+    "description" : "A diagram of this edition as a PNG image; complete the id to see which diagrams it holds.",
+    "mimeType" : "image/png"
+  } ],
+  "prompts" : [ {
+    "name" : "explain-forgesphere",
+    "title" : "Explain ForgeSphere to a new team member",
+    "description" : "An introduction to ForgeSphere for someone joining a team that uses it, shaped to their role.",
+    "arguments" : [ {
+      "name" : "role",
+      "description" : "Their role, e.g. developer, architect, platform team, security, product owner.",
+      "required" : false
+    } ]
+  }, {
+    "name" : "explain-mcp-access-to-security-reviewer",
+    "title" : "Explain MCP Access to a security reviewer",
+    "description" : "How agents reach MCP servers through MCP Access: identity, grants, limits, approvals, audit and what is never recorded.",
+    "arguments" : [ {
+      "name" : "concern",
+      "description" : "A particular concern to address first, e.g. leaked keys, data leaving the company, destructive tools.",
+      "required" : false
+    } ]
+  }, {
+    "name" : "choose-a-resource-type",
+    "title" : "Choose the right resource type",
+    "description" : "Helps decide which ForgeSphere resource type fits a goal: microservice, Apigee proxy, Kong service, ForgeSphere gateway API, function, shared flow or MCP server.",
+    "arguments" : [ {
+      "name" : "goal",
+      "description" : "What the team wants to build or expose.",
+      "required" : true
+    } ]
+  }, {
+    "name" : "tour-probestack-products",
+    "title" : "Tour of the ProbeStack products",
+    "description" : "Which ProbeStack product does what, and how they fit together, for a given interest.",
+    "arguments" : [ {
+      "name" : "interest",
+      "description" : "What the reader cares about, e.g. API testing, migration, AI agents.",
+      "required" : false
+    } ]
+  }, {
+    "name" : "plan-api-onboarding",
+    "title" : "Plan onboarding an API",
+    "description" : "A step-by-step plan to take one API from nothing (or an existing spec, template or asset) through the ForgeSphere lifecycle to its first deployment.",
+    "arguments" : [ {
+      "name" : "resourceType",
+      "description" : "The resource type, e.g. microservice, apigee-proxy, kong-gateway-service, mcp.",
+      "required" : true
+    }, {
+      "name" : "startingPoint",
+      "description" : "What the team has: nothing, a specification, a development template, or an existing deployed asset.",
+      "required" : false
+    } ]
+  }, {
+    "name" : "troubleshoot-lifecycle-step",
+    "title" : "Troubleshoot a lifecycle step",
+    "description" : "Works through a problem in one lifecycle step of one resource type, using that step’s guide and checks.",
+    "arguments" : [ {
+      "name" : "resourceType",
+      "description" : "The resource type.",
+      "required" : true
+    }, {
+      "name" : "step",
+      "description" : "The step, e.g. design, contract, development, review.",
+      "required" : true
+    }, {
+      "name" : "problem",
+      "description" : "What goes wrong.",
+      "required" : true
+    } ]
+  }, {
+    "name" : "review-third-party-mcp-server",
+    "title" : "Prepare a third-party MCP server for approval",
+    "description" : "What to gather and check before sending a third-party MCP server for approval, and what the approver will look at.",
+    "arguments" : [ {
+      "name" : "server",
+      "description" : "The server, e.g. what it does and who runs it.",
+      "required" : true
+    } ]
+  } ]
+}

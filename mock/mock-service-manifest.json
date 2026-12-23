@@ -1,0 +1,871 @@
+{
+  "manifestVersion" : "1.0",
+  "resourceId" : "6b2b69aa35c0ea197b467cf2",
+  "artifactId" : "probestack-atlas",
+  "targetProtocolVersion" : "2026-07-28",
+  "expectedCapabilities" : {
+    "tools" : 22,
+    "resources" : 391,
+    "prompts" : 7
+  },
+  "contractCoverage" : {
+    "note" : "No source contract was given, so tools and resources are not checked against one.",
+    "tools" : [ {
+      "name" : "about_atlas",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "search_knowledge",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "list_topics",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "get_topic",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "platform_overview",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "list_products",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "explain_product",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "problems_solved",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "list_resource_types",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "lifecycle_overview",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "glossary",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "faq",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "recommend",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "compare",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "list_diagrams",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "get_diagram",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "list_doc_pages",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "get_doc_page",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "explain_page",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "get_lifecycle_step",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "get_walkthrough",
+      "binding" : "CUSTOM"
+    }, {
+      "name" : "troubleshoot",
+      "binding" : "CUSTOM"
+    } ],
+    "resources" : [ {
+      "name" : "topic"
+    }, {
+      "name" : "diagram"
+    }, {
+      "name" : "about"
+    }, {
+      "name" : "glossary"
+    }, {
+      "name" : "faq"
+    }, {
+      "name" : "topic-atlas-about"
+    }, {
+      "name" : "topic-probestack-overview"
+    }, {
+      "name" : "topic-probestack-products"
+    }, {
+      "name" : "topic-forgesphere-overview"
+    }, {
+      "name" : "topic-forgesphere-why"
+    }, {
+      "name" : "topic-forgesphere-problems"
+    }, {
+      "name" : "topic-forgesphere-modules"
+    }, {
+      "name" : "topic-getting-started"
+    }, {
+      "name" : "topic-workspace-and-access"
+    }, {
+      "name" : "topic-dashboard"
+    }, {
+      "name" : "topic-api-lifecycle"
+    }, {
+      "name" : "topic-resource-journey"
+    }, {
+      "name" : "topic-resource-types"
+    }, {
+      "name" : "topic-application-onboarding"
+    }, {
+      "name" : "topic-step-onboarding"
+    }, {
+      "name" : "topic-step-requirements"
+    }, {
+      "name" : "topic-step-design"
+    }, {
+      "name" : "topic-step-validation"
+    }, {
+      "name" : "topic-step-mock"
+    }, {
+      "name" : "topic-step-contract"
+    }, {
+      "name" : "topic-step-development"
+    }, {
+      "name" : "topic-step-testing"
+    }, {
+      "name" : "topic-step-analysis"
+    }, {
+      "name" : "topic-step-review"
+    }, {
+      "name" : "topic-step-completion"
+    }, {
+      "name" : "topic-managing-resources"
+    }, {
+      "name" : "topic-microservices"
+    }, {
+      "name" : "topic-gateways-and-proxies"
+    }, {
+      "name" : "topic-compare-apigee-kong"
+    }, {
+      "name" : "topic-mcp-overview"
+    }, {
+      "name" : "topic-mcp-servers"
+    }, {
+      "name" : "topic-mcp-builder"
+    }, {
+      "name" : "topic-gateway-configuration"
+    }, {
+      "name" : "topic-spec-sources"
+    }, {
+      "name" : "topic-designers"
+    }, {
+      "name" : "topic-spec-library"
+    }, {
+      "name" : "topic-quality-overview"
+    }, {
+      "name" : "topic-linting-and-validation"
+    }, {
+      "name" : "topic-contract-testing-and-approval"
+    }, {
+      "name" : "topic-testing-workspace"
+    }, {
+      "name" : "topic-mcp-access-overview"
+    }, {
+      "name" : "topic-mcp-access-grants"
+    }, {
+      "name" : "topic-mcp-access-agent-keys"
+    }, {
+      "name" : "topic-mcp-access-sign-in"
+    }, {
+      "name" : "topic-mcp-access-controls"
+    }, {
+      "name" : "topic-mcp-access-approvals"
+    }, {
+      "name" : "topic-mcp-access-third-party"
+    }, {
+      "name" : "topic-mcp-gallery"
+    }, {
+      "name" : "topic-mcp-access-audit"
+    }, {
+      "name" : "topic-mcp-access-dashboard"
+    }, {
+      "name" : "topic-mcp-access-security"
+    }, {
+      "name" : "topic-mcp-virtual-servers"
+    }, {
+      "name" : "topic-delivery-overview"
+    }, {
+      "name" : "topic-cicd-and-connectors"
+    }, {
+      "name" : "topic-deployment-and-promotion"
+    }, {
+      "name" : "topic-governance-monitoring-tracing"
+    }, {
+      "name" : "topic-development-templates-overview"
+    }, {
+      "name" : "topic-development-templates"
+    }, {
+      "name" : "topic-application-workflows"
+    }, {
+      "name" : "topic-migration-overview"
+    }, {
+      "name" : "topic-migration"
+    }, {
+      "name" : "topic-approvals-hub"
+    }, {
+      "name" : "topic-audit-and-activity"
+    }, {
+      "name" : "topic-data-access"
+    }, {
+      "name" : "diagram-platform-overview"
+    }, {
+      "name" : "diagram-forgesphere-module-map"
+    }, {
+      "name" : "diagram-api-lifecycle-steps"
+    }, {
+      "name" : "diagram-resource-journey"
+    }, {
+      "name" : "diagram-mcp-access-request-flow"
+    }, {
+      "name" : "diagram-mcp-access-decision"
+    }, {
+      "name" : "diagram-spec-sources"
+    }, {
+      "name" : "diagram-template-route"
+    }, {
+      "name" : "diagram-cicd-delivery-chain"
+    }, {
+      "name" : "diagram-mcp-server-lifecycle"
+    }, {
+      "name" : "diagram-migration-paths"
+    }, {
+      "name" : "diagram-contract-approval"
+    }, {
+      "name" : "diagram-mcp-generation-pipeline"
+    }, {
+      "name" : "walkthrough-onboard-a-microservice"
+    }, {
+      "name" : "walkthrough-start-from-a-template"
+    }, {
+      "name" : "walkthrough-build-mcp-server-from-api"
+    }, {
+      "name" : "walkthrough-connect-an-agent"
+    }, {
+      "name" : "walkthrough-add-a-third-party-server"
+    }, {
+      "name" : "walkthrough-set-up-cicd"
+    }, {
+      "name" : "walkthrough-migrate-apigee-proxies"
+    }, {
+      "name" : "walkthrough-review-a-contract"
+    }, {
+      "name" : "doc-home"
+    }, {
+      "name" : "doc-dashboard"
+    }, {
+      "name" : "doc-onboard"
+    }, {
+      "name" : "doc-onboard-application"
+    }, {
+      "name" : "doc-lifecycle"
+    }, {
+      "name" : "doc-lifecycle-specification-source"
+    }, {
+      "name" : "doc-lifecycle-create-from-template"
+    }, {
+      "name" : "doc-lifecycle-onboarding"
+    }, {
+      "name" : "doc-lifecycle-requirements"
+    }, {
+      "name" : "doc-lifecycle-design"
+    }, {
+      "name" : "doc-lifecycle-validation"
+    }, {
+      "name" : "doc-lifecycle-mock"
+    }, {
+      "name" : "doc-lifecycle-contract"
+    }, {
+      "name" : "doc-lifecycle-development"
+    }, {
+      "name" : "doc-lifecycle-testing"
+    }, {
+      "name" : "doc-lifecycle-analysis"
+    }, {
+      "name" : "doc-lifecycle-review"
+    }, {
+      "name" : "doc-lifecycle-completion"
+    }, {
+      "name" : "doc-lifecycle-view"
+    }, {
+      "name" : "doc-lifecycle-clone"
+    }, {
+      "name" : "doc-lifecycle-version"
+    }, {
+      "name" : "doc-lifecycle-deployments"
+    }, {
+      "name" : "doc-lifecycle-editor"
+    }, {
+      "name" : "doc-lifecycle-activity"
+    }, {
+      "name" : "doc-resources-microservice"
+    }, {
+      "name" : "doc-resources-microservice-onboarding"
+    }, {
+      "name" : "doc-resources-microservice-requirements"
+    }, {
+      "name" : "doc-resources-microservice-design"
+    }, {
+      "name" : "doc-resources-microservice-validation"
+    }, {
+      "name" : "doc-resources-microservice-mock"
+    }, {
+      "name" : "doc-resources-microservice-contract"
+    }, {
+      "name" : "doc-resources-microservice-development"
+    }, {
+      "name" : "doc-resources-microservice-testing"
+    }, {
+      "name" : "doc-resources-microservice-analysis"
+    }, {
+      "name" : "doc-resources-microservice-review"
+    }, {
+      "name" : "doc-resources-microservice-completion"
+    }, {
+      "name" : "doc-resources-microservice-view"
+    }, {
+      "name" : "doc-resources-microservice-clone"
+    }, {
+      "name" : "doc-resources-microservice-version"
+    }, {
+      "name" : "doc-resources-microservice-deployments"
+    }, {
+      "name" : "doc-resources-microservice-editor"
+    }, {
+      "name" : "doc-resources-microservice-activity"
+    }, {
+      "name" : "doc-resources-apigee-proxy"
+    }, {
+      "name" : "doc-resources-apigee-proxy-onboarding"
+    }, {
+      "name" : "doc-resources-apigee-proxy-requirements"
+    }, {
+      "name" : "doc-resources-apigee-proxy-design"
+    }, {
+      "name" : "doc-resources-apigee-proxy-validation"
+    }, {
+      "name" : "doc-resources-apigee-proxy-mock"
+    }, {
+      "name" : "doc-resources-apigee-proxy-contract"
+    }, {
+      "name" : "doc-resources-apigee-proxy-development"
+    }, {
+      "name" : "doc-resources-apigee-proxy-testing"
+    }, {
+      "name" : "doc-resources-apigee-proxy-analysis"
+    }, {
+      "name" : "doc-resources-apigee-proxy-review"
+    }, {
+      "name" : "doc-resources-apigee-proxy-completion"
+    }, {
+      "name" : "doc-resources-apigee-proxy-view"
+    }, {
+      "name" : "doc-resources-apigee-proxy-clone"
+    }, {
+      "name" : "doc-resources-apigee-proxy-version"
+    }, {
+      "name" : "doc-resources-apigee-proxy-deployments"
+    }, {
+      "name" : "doc-resources-apigee-proxy-editor"
+    }, {
+      "name" : "doc-resources-apigee-proxy-activity"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-onboarding"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-development"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-review"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-completion"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-view"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-clone"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-version"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-deployments"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-editor"
+    }, {
+      "name" : "doc-resources-apigee-shared-flow-activity"
+    }, {
+      "name" : "doc-resources-kong-gateway-service"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-onboarding"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-requirements"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-design"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-validation"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-mock"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-contract"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-development"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-testing"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-analysis"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-review"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-completion"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-view"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-clone"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-version"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-deployments"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-editor"
+    }, {
+      "name" : "doc-resources-kong-gateway-service-activity"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-onboarding"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-requirements"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-design"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-validation"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-mock"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-contract"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-development"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-testing"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-analysis"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-review"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-completion"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-view"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-clone"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-version"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-deployments"
+    }, {
+      "name" : "doc-resources-forgesphere-proxy-activity"
+    }, {
+      "name" : "doc-resources-forgesphere-function"
+    }, {
+      "name" : "doc-resources-forgesphere-function-onboarding"
+    }, {
+      "name" : "doc-resources-forgesphere-function-development"
+    }, {
+      "name" : "doc-resources-forgesphere-function-review"
+    }, {
+      "name" : "doc-resources-forgesphere-function-completion"
+    }, {
+      "name" : "doc-resources-forgesphere-function-view"
+    }, {
+      "name" : "doc-resources-forgesphere-function-clone"
+    }, {
+      "name" : "doc-resources-forgesphere-function-version"
+    }, {
+      "name" : "doc-resources-forgesphere-function-deployments"
+    }, {
+      "name" : "doc-resources-forgesphere-function-activity"
+    }, {
+      "name" : "doc-resources-apigee-config"
+    }, {
+      "name" : "doc-resources-kong-gateway-builder"
+    }, {
+      "name" : "doc-resources-forgesphere-config"
+    }, {
+      "name" : "doc-resources-mcp"
+    }, {
+      "name" : "doc-resources-mcp-onboarding"
+    }, {
+      "name" : "doc-resources-mcp-requirements"
+    }, {
+      "name" : "doc-resources-mcp-design"
+    }, {
+      "name" : "doc-resources-mcp-validation"
+    }, {
+      "name" : "doc-resources-mcp-mock"
+    }, {
+      "name" : "doc-resources-mcp-contract"
+    }, {
+      "name" : "doc-resources-mcp-development"
+    }, {
+      "name" : "doc-resources-mcp-testing"
+    }, {
+      "name" : "doc-resources-mcp-analysis"
+    }, {
+      "name" : "doc-resources-mcp-review"
+    }, {
+      "name" : "doc-resources-mcp-completion"
+    }, {
+      "name" : "doc-resources-mcp-view"
+    }, {
+      "name" : "doc-resources-mcp-clone"
+    }, {
+      "name" : "doc-resources-mcp-version"
+    }, {
+      "name" : "doc-resources-mcp-deployments"
+    }, {
+      "name" : "doc-resources-mcp-editor"
+    }, {
+      "name" : "doc-resources-mcp-activity"
+    }, {
+      "name" : "doc-resources-mcp-connect"
+    }, {
+      "name" : "doc-resources-mcp-credentials"
+    }, {
+      "name" : "doc-resources-mcp-services"
+    }, {
+      "name" : "doc-resources-mcp-services-server"
+    }, {
+      "name" : "doc-resources-mcp-services-connect"
+    }, {
+      "name" : "doc-resources-mcp-services-roles"
+    }, {
+      "name" : "doc-resources-mcp-services-activity"
+    }, {
+      "name" : "doc-resources-mcp-services-cost"
+    }, {
+      "name" : "doc-resources-mcp-services-security"
+    }, {
+      "name" : "doc-resources-mcp-dashboard"
+    }, {
+      "name" : "doc-resources-mcp-dashboard-view-my-calls"
+    }, {
+      "name" : "doc-resources-mcp-my-calls"
+    }, {
+      "name" : "doc-resources-mcp-dashboard-cost"
+    }, {
+      "name" : "doc-resources-mcp-workspaces"
+    }, {
+      "name" : "doc-resources-mcp-gallery"
+    }, {
+      "name" : "doc-resources-mcp-gallery-show-public"
+    }, {
+      "name" : "doc-resources-mcp-catalog"
+    }, {
+      "name" : "doc-resources-mcp-gallery-card"
+    }, {
+      "name" : "doc-resources-mcp-install"
+    }, {
+      "name" : "doc-resources-mcp-config"
+    }, {
+      "name" : "doc-resources-mcp-config-controls"
+    }, {
+      "name" : "doc-resources-mcp-config-security"
+    }, {
+      "name" : "doc-resources-mcp-config-alerts"
+    }, {
+      "name" : "doc-resources-mcp-config-quarantine"
+    }, {
+      "name" : "doc-resources-mcp-config-changes"
+    }, {
+      "name" : "doc-resources-mcp-config-sign-in"
+    }, {
+      "name" : "doc-resources-mcp-config-agents"
+    }, {
+      "name" : "doc-resources-mcp-config-company-sign-in"
+    }, {
+      "name" : "doc-resources-mcp-config-role-mappings"
+    }, {
+      "name" : "doc-resources-mcp-config-people"
+    }, {
+      "name" : "doc-resources-mcp-config-customer-sign-in"
+    }, {
+      "name" : "doc-resources-mcp-config-unassigned"
+    }, {
+      "name" : "doc-resources-mcp-config-virtual-servers"
+    }, {
+      "name" : "doc-resources-mcp-config-virtual-servers-connect"
+    }, {
+      "name" : "doc-resources-mcp-config-consents"
+    }, {
+      "name" : "doc-resources-mcp-config-accounts"
+    }, {
+      "name" : "doc-resources-mcp-config-link-account"
+    }, {
+      "name" : "doc-management-approvals-mcp-calls"
+    }, {
+      "name" : "doc-management-approvals-mcp-calls-call"
+    }, {
+      "name" : "doc-management-approvals-mcp-access"
+    }, {
+      "name" : "doc-management-approvals-third-party-mcp"
+    }, {
+      "name" : "doc-management-approvals-third-party-mcp-server"
+    }, {
+      "name" : "doc-migration"
+    }, {
+      "name" : "doc-migration-microservice"
+    }, {
+      "name" : "doc-migration-microservice-discovery"
+    }, {
+      "name" : "doc-migration-microservice-assessment"
+    }, {
+      "name" : "doc-migration-microservice-enhance"
+    }, {
+      "name" : "doc-migration-microservice-ide"
+    }, {
+      "name" : "doc-migration-microservice-deploy"
+    }, {
+      "name" : "doc-migration-proxy"
+    }, {
+      "name" : "doc-migration-proxy-stage-source"
+    }, {
+      "name" : "doc-migration-proxy-stage-proxies"
+    }, {
+      "name" : "doc-migration-proxy-stage-destination"
+    }, {
+      "name" : "doc-migration-proxy-stage-connector"
+    }, {
+      "name" : "doc-migration-proxy-stage-review"
+    }, {
+      "name" : "doc-migration-proxy-stage-progress"
+    }, {
+      "name" : "doc-migration-kong-konnect"
+    }, {
+      "name" : "doc-migration-kong-konnect-session"
+    }, {
+      "name" : "doc-migration-kong"
+    }, {
+      "name" : "doc-migration-mcp"
+    }, {
+      "name" : "doc-migration-shared-flow"
+    }, {
+      "name" : "doc-migrated-microservices-resource"
+    }, {
+      "name" : "doc-management-development-templates"
+    }, {
+      "name" : "doc-management-development-templates-new"
+    }, {
+      "name" : "doc-management-development-templates-template"
+    }, {
+      "name" : "doc-management-development-templates-template-edit"
+    }, {
+      "name" : "doc-management-workflows"
+    }, {
+      "name" : "doc-management-workflows-new"
+    }, {
+      "name" : "doc-management-workflows-template"
+    }, {
+      "name" : "doc-management-workflows-template-edit"
+    }, {
+      "name" : "doc-management-audit-logs"
+    }, {
+      "name" : "doc-management-approvals"
+    }, {
+      "name" : "doc-management-approvals-contracts"
+    }, {
+      "name" : "doc-management-approvals-request"
+    }, {
+      "name" : "doc-management-approvals-merge-requests"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource-pulls"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource-files"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource-commits"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource-checks"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource-conversation"
+    }, {
+      "name" : "doc-management-approvals-merge-requests-resource-timeline"
+    }, {
+      "name" : "doc-management-cicd"
+    }, {
+      "name" : "doc-management-cicd-profiles"
+    }, {
+      "name" : "doc-management-cicd-profiles-new"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-profile"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-source-control"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-deployment"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-environments"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-database"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-tools"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-branching"
+    }, {
+      "name" : "doc-management-cicd-profiles-guide-complete"
+    }, {
+      "name" : "doc-management-cicd-applications"
+    }, {
+      "name" : "doc-management-cicd-code-reviewers"
+    }, {
+      "name" : "doc-management-cicd-code-reviewers-application"
+    }, {
+      "name" : "doc-management-cicd-audit"
+    }, {
+      "name" : "doc-management-connectors"
+    }, {
+      "name" : "doc-management-connectors-kind-scm"
+    }, {
+      "name" : "doc-management-connectors-kind-cloud"
+    }, {
+      "name" : "doc-management-connectors-kind-clusters"
+    }, {
+      "name" : "doc-management-connectors-kind-gateway"
+    }, {
+      "name" : "doc-management-connectors-kind-security"
+    }, {
+      "name" : "doc-management-connectors-kind-artifacts"
+    }, {
+      "name" : "doc-management-connectors-kind-database"
+    }, {
+      "name" : "doc-management-connectors-kind-storage"
+    }, {
+      "name" : "doc-management-connectors-kind-secret-manager"
+    }, {
+      "name" : "doc-management-connectors-new"
+    }, {
+      "name" : "doc-management-connectors-new-kind-secret-manager"
+    }, {
+      "name" : "doc-management-connectors-connection"
+    }, {
+      "name" : "doc-management-connectors-connection-edit"
+    }, {
+      "name" : "doc-publish-deploy"
+    }, {
+      "name" : "doc-publish-deploy-resource"
+    }, {
+      "name" : "doc-publish-deploy-history"
+    }, {
+      "name" : "doc-publish-test"
+    }, {
+      "name" : "doc-publish-test-collection-run"
+    }, {
+      "name" : "doc-publish-test-performance"
+    }, {
+      "name" : "doc-publish-test-history"
+    }, {
+      "name" : "doc-publish-test-advanced"
+    }, {
+      "name" : "doc-publish-governance"
+    }, {
+      "name" : "doc-publish-monitoring"
+    }, {
+      "name" : "doc-publish-monitoring-resourceType-apigee-proxy"
+    }, {
+      "name" : "doc-publish-monitoring-resourceType-kong-gateway-service"
+    }, {
+      "name" : "doc-publish-tracing"
+    }, {
+      "name" : "doc-publish-tracing-requests-request"
+    }, {
+      "name" : "doc-publish-tracing-sessions-session-traces-trace"
+    }, {
+      "name" : "doc-specs-library"
+    }, {
+      "name" : "doc-specs-library-domains"
+    }, {
+      "name" : "doc-specs-library-review"
+    }, {
+      "name" : "doc-specs-library-specification"
+    }, {
+      "name" : "doc-specs-library-specification-edit"
+    }, {
+      "name" : "doc-specs-validation"
+    }, {
+      "name" : "doc-specs-linting"
+    }, {
+      "name" : "doc-specs-validation-rule-sets-new"
+    }, {
+      "name" : "doc-specs-validation-rule-sets-rule-set-edit"
+    }, {
+      "name" : "doc-specs-validation-rule-sets-rule-set-revisions"
+    }, {
+      "name" : "doc-specs-modeling"
+    }, {
+      "name" : "doc-specs-modeling-new"
+    }, {
+      "name" : "doc-specs-modeling-model"
+    }, {
+      "name" : "doc-specs-modeling-model-edit"
+    }, {
+      "name" : "doc-specs-modeling-model-revisions"
+    }, {
+      "name" : "doc-specs-modeling-model-use"
+    }, {
+      "name" : "doc-config-scm"
+    }, {
+      "name" : "doc-config-scm-add"
+    }, {
+      "name" : "doc-config-kong"
+    }, {
+      "name" : "doc-config-apigee"
+    }, {
+      "name" : "doc-profile"
+    }, {
+      "name" : "doc-profile-tab-profile"
+    }, {
+      "name" : "doc-profile-tab-products"
+    }, {
+      "name" : "doc-profile-tab-access"
+    }, {
+      "name" : "doc-profile-tab-security"
+    }, {
+      "name" : "doc-profile-tab-notifications"
+    }, {
+      "name" : "doc-profile-support"
+    }, {
+      "name" : "doc-profile-support-ticket"
+    }, {
+      "name" : "doc-workspace-select"
+    }, {
+      "name" : "doc-public-contract-review-consumer"
+    }, {
+      "name" : "doc-ide"
+    }, {
+      "name" : "doc-management-activity"
+    }, {
+      "name" : "doc-management-data-access"
+    }, {
+      "name" : "doc-management-data-access-connection"
+    }, {
+      "name" : "doc-management-data-access-database"
+    }, {
+      "name" : "doc-management-data-access-object"
+    }, {
+      "name" : "doc-management-approvals-contracts-resource"
+    }, {
+      "name" : "doc-publish-tracing-continuous-trace"
+    }, {
+      "name" : "doc-resources-mcp-distribute"
+    } ]
+  },
+  "mockEndpointPattern" : "{mockServiceBaseUrl}/v1/api/{mocks|private-mocks}/{mockUrl}/mcp",
+  "mockServiceOwner" : "Mock Service lifecycle stage (fsp-api-mock-svc)",
+  "note" : "This manifest only declares what the mock should expose once generated from this resource's design -- the mock server itself is generated, stored and run entirely by fsp-api-mock-svc, not by this bundle. It is not embedded here and has no file in this bundle; this manifest exists so the expected tool/resource/prompt counts can be checked against the mock actually generated for this resource."
+}

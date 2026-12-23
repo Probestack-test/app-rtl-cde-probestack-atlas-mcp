@@ -1,0 +1,25 @@
+$kind: mcp-request
+name: "tool-get_topic"
+transport: stdio
+command: "node dist/stdio.js"
+message: |-
+  {
+    "jsonrpc" : "2.0",
+    "id" : 1,
+    "method" : "tools/call",
+    "params" : {
+      "name" : "get_topic",
+      "arguments" : {
+        "id" : "string",
+        "includeDiagrams" : false
+      },
+      "_meta" : {
+        "io.modelcontextprotocol/clientInfo" : {
+          "version" : "1.0.0",
+          "name" : "postman"
+        },
+        "io.modelcontextprotocol/clientCapabilities" : { },
+        "io.modelcontextprotocol/protocolVersion" : "2026-07-28"
+      }
+    }
+  }
